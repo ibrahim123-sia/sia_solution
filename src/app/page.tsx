@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ExternalLink, Code2, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Code2, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { siteConfig } from '@/content/site';
 import { clientProjects } from '@/content/projects';
 import { servicesData } from '@/content/services';
@@ -23,7 +23,6 @@ import { PhoneFrame } from '@/components/blocks/PhoneFrame';
 import { PetrolBlock } from '@/components/blocks/PetrolBlock';
 import { CaseStudyBlock } from '@/components/blocks/CaseStudyBlock';
 import { ProcessStepper } from '@/components/blocks/ProcessStepper';
-import { PricingSection } from '@/components/blocks/PricingSection';
 
 export default function HomePage() {
   return (
@@ -40,7 +39,7 @@ export default function HomePage() {
           <div className="text-center space-y-6 max-w-4xl mx-auto">
             <SectionLabel>WEBSITES · MOBILE APPS · AI ASSISTANTS</SectionLabel>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-heading text-charcoal leading-[1.08]">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-heading text-charcoal leading-[1.08]">
               We build your website first.{' '}
               <span className="text-petrol">You pay once it&apos;s live.</span>
             </h1>
@@ -62,7 +61,7 @@ export default function HomePage() {
             {/* Three inline trust chips */}
             <div className="flex flex-wrap items-center justify-center gap-2.5 pt-3">
               <StatChip variant="petrol">No advance</StatChip>
-              <StatChip variant="live">4 live client stores</StatChip>
+              <StatChip variant="live">4 live client projects</StatChip>
               <StatChip variant="default">Built in days, not months</StatChip>
             </div>
           </div>
@@ -89,7 +88,7 @@ export default function HomePage() {
         <section className="py-10 border-y border-hairline bg-surface/60">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-              <span className="text-xs uppercase tracking-label font-semibold text-muted">
+              <span className="text-xs uppercase tracking-label font-medium text-muted">
                 Live Client Deployments
               </span>
               <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10">
@@ -99,7 +98,7 @@ export default function HomePage() {
                     href={client.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-2 text-sm font-semibold text-charcoal/80 hover:text-petrol transition-colors"
+                    className="group flex items-center gap-2 text-sm font-medium text-charcoal/80 hover:text-petrol transition-colors"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-live group-hover:scale-125 transition-transform" />
                     <span>{client.name}</span>
@@ -118,7 +117,7 @@ export default function HomePage() {
           <div className="text-center space-y-8 max-w-4xl mx-auto">
             <SectionLabel light>THE BUILD-FIRST GUARANTEE</SectionLabel>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-heading text-white leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-heading text-white leading-tight">
               We build it. You use it. Then you pay.
             </h2>
 
@@ -128,30 +127,30 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 text-left">
               <div className="bg-white/10 backdrop-blur-xs rounded-card p-6 border border-white/15 space-y-2">
-                <div className="w-8 h-8 rounded-chip bg-white/20 flex items-center justify-center text-white font-mono font-bold text-sm mb-3">
+                <div className="w-8 h-8 rounded-chip bg-white/20 flex items-center justify-center text-white font-mono font-medium text-sm mb-3">
                   01
                 </div>
-                <h3 className="text-lg font-bold text-white">No advance</h3>
+                <h3 className="text-lg font-medium text-white">No advance</h3>
                 <p className="text-sm text-white/80 leading-relaxed">
                   We don&apos;t ask for 50% deposits or setup fees. We start building immediately based on your brief.
                 </p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-xs rounded-card p-6 border border-white/15 space-y-2">
-                <div className="w-8 h-8 rounded-chip bg-white/20 flex items-center justify-center text-white font-mono font-bold text-sm mb-3">
+                <div className="w-8 h-8 rounded-chip bg-white/20 flex items-center justify-center text-white font-mono font-medium text-sm mb-3">
                   02
                 </div>
-                <h3 className="text-lg font-bold text-white">You test it live</h3>
+                <h3 className="text-lg font-medium text-white">You test it live</h3>
                 <p className="text-sm text-white/80 leading-relaxed">
                   You interact with the real site on your phone, test checkout flows, and request any design refinements.
                 </p>
               </div>
 
               <div className="bg-white/10 backdrop-blur-xs rounded-card p-6 border border-white/15 space-y-2">
-                <div className="w-8 h-8 rounded-chip bg-white/20 flex items-center justify-center text-white font-mono font-bold text-sm mb-3">
+                <div className="w-8 h-8 rounded-chip bg-white/20 flex items-center justify-center text-white font-mono font-medium text-sm mb-3">
                   03
                 </div>
-                <h3 className="text-lg font-bold text-white">Pay when happy</h3>
+                <h3 className="text-lg font-medium text-white">Pay when happy</h3>
                 <p className="text-sm text-white/80 leading-relaxed">
                   You only settle the invoice once the site is live on your domain and you are 100% satisfied.
                 </p>
@@ -164,7 +163,7 @@ export default function HomePage() {
         <section id="services" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
           <div className="space-y-4 text-center max-w-3xl mx-auto mb-14">
             <SectionLabel>WHAT WE BUILD</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-heading text-charcoal">
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-charcoal">
               Services engineered for <span className="text-petrol">growth</span>.
             </h2>
             <p className="text-base sm:text-lg text-muted">
@@ -182,7 +181,7 @@ export default function HomePage() {
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] uppercase tracking-label font-semibold text-petrol">
+                    <span className="text-[11px] uppercase tracking-label font-medium text-petrol-bright">
                       {service.label}
                     </span>
                     <span className="text-xs font-mono text-muted">
@@ -190,7 +189,7 @@ export default function HomePage() {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold tracking-heading text-charcoal">
+                  <h3 className="text-xl font-medium tracking-heading text-charcoal">
                     {service.title}
                   </h3>
 
@@ -200,7 +199,7 @@ export default function HomePage() {
 
                   {/* Deliverables Checklist (4 items) */}
                   <div className="pt-3 border-t border-hairline/60 space-y-2">
-                    <span className="text-xs font-semibold uppercase tracking-label text-charcoal/70 block">
+                    <span className="text-xs font-medium uppercase tracking-label text-charcoal/70 block">
                       What you get:
                     </span>
                     <ul className="space-y-1.5 text-xs text-muted">
@@ -217,7 +216,7 @@ export default function HomePage() {
                 <div className="pt-6 mt-4 border-t border-hairline/60">
                   <Link
                     href={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-petrol hover:text-petrol-hover transition-colors group"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-petrol-bright hover:text-petrol-hover transition-colors group"
                   >
                     <span>See how it works</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -234,7 +233,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
               <div className="space-y-2">
                 <SectionLabel>SELECTED WORK</SectionLabel>
-                <h2 className="text-3xl sm:text-4xl font-bold tracking-heading text-charcoal">
+                <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-charcoal">
                   Recent client <span className="text-petrol">storefronts</span>.
                 </h2>
                 <p className="text-sm sm:text-base text-muted max-w-xl">
@@ -261,30 +260,32 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 7. AI & R&D — Shape C (Visually Lighter, In-House Capability) */}
-        <section id="rd" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <div className="space-y-4 max-w-3xl mb-12">
-            <SectionLabel>CAPABILITY & RESEARCH</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-heading text-charcoal">
-              What we&apos;re building <span className="text-petrol">in-house</span>.
-            </h2>
-            <p className="text-base text-muted leading-relaxed">
-              These systems represent our internal R&D in Retrieval-Augmented Generation (RAG), multi-agent orchestration, and machine learning pipelines.
-            </p>
+        {/* 7. Labs teaser — Shape C (Visually Lighter, In-House Capability) */}
+        <section id="labs" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 max-w-3xl mb-12">
+            <div className="space-y-4">
+              <SectionLabel>CAPABILITY & RESEARCH</SectionLabel>
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-charcoal">
+                What we&apos;re building <span className="text-petrol">in-house</span>.
+              </h2>
+              <p className="text-base text-muted leading-relaxed">
+                Internal R&D in Retrieval-Augmented Generation (RAG), multi-agent orchestration, and machine learning — the evidence behind our AI services.
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {rdProjects.map((item) => (
+            {rdProjects.slice(0, 3).map((item) => (
               <Card key={item.id} hoverable className="flex flex-col justify-between p-6">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] uppercase tracking-label font-semibold text-muted">
+                    <span className="text-[11px] uppercase tracking-label font-medium text-muted">
                       {item.category}
                     </span>
                     <Code2 className="w-4 h-4 text-petrol" />
                   </div>
 
-                  <h3 className="text-lg font-bold tracking-heading text-charcoal">
+                  <h3 className="text-lg font-medium tracking-heading text-charcoal">
                     {item.title}
                   </h3>
 
@@ -298,31 +299,15 @@ export default function HomePage() {
                     ))}
                   </div>
                 </div>
-
-                <div className="pt-5 mt-4 border-t border-hairline/60 flex items-center justify-between">
-                  <a
-                    href={item.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-charcoal hover:text-petrol transition-colors"
-                  >
-                    <span>View source code</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-muted" />
-                  </a>
-
-                  {item.liveUrl && (
-                    <a
-                      href={item.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs font-medium text-petrol hover:underline"
-                    >
-                      Demo
-                    </a>
-                  )}
-                </div>
               </Card>
             ))}
+          </div>
+
+          <div className="pt-10 text-center">
+            <Button href="/labs" variant="secondary" size="md" className="gap-2 text-xs">
+              <span>See all in Labs</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Button>
           </div>
         </section>
 
@@ -331,7 +316,7 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="text-center space-y-4 max-w-3xl mx-auto">
               <SectionLabel>HOW WE WORK</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-heading text-charcoal">
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-charcoal">
                 From brief to launch in <span className="text-petrol">four steps</span>.
               </h2>
               <p className="text-base text-muted">
@@ -343,27 +328,12 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 9. Pricing — Shape C (Dynamic USD/PKR Range Switcher) */}
-        <section id="pricing" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <div className="text-center space-y-4 max-w-3xl mx-auto mb-12">
-            <SectionLabel>TRANSPARENT PRICING</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-heading text-charcoal">
-              Predictable project <span className="text-petrol">ranges</span>.
-            </h2>
-            <p className="text-base text-muted">
-              We provide estimated typical ranges. The final exact scope is locked before build, and you pay only once it&apos;s live.
-            </p>
-          </div>
-
-          <PricingSection />
-        </section>
-
-        {/* 10. FAQ — Shape C (8 Core Questions Accordion) */}
+        {/* 9. FAQ — Shape C (8 Core Questions Accordion) */}
         <section id="faq" className="py-20 md:py-28 bg-surface/50 border-y border-hairline">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
             <div className="text-center space-y-4">
               <SectionLabel>COMMON QUESTIONS</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-heading text-charcoal">
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-charcoal">
                 Frequently asked <span className="text-petrol">questions</span>.
               </h2>
               <p className="text-base text-muted">
@@ -380,7 +350,7 @@ export default function HomePage() {
           <div className="text-center space-y-8 max-w-3xl mx-auto">
             <SectionLabel light>START YOUR PROJECT</SectionLabel>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-heading text-white leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-heading text-white leading-tight">
               Tell us about your brand. We&apos;ll build it before you pay.
             </h2>
 
@@ -393,7 +363,7 @@ export default function HomePage() {
                 href="/contact"
                 size="lg"
                 variant="outline-white"
-                className="bg-white text-petrol hover:bg-white/90 font-semibold"
+                className="bg-white text-petrol hover:bg-white/90 font-medium"
               >
                 Start a project
               </Button>

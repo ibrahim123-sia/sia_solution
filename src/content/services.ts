@@ -126,7 +126,7 @@ export const servicesData: ServiceItem[] = [
           'We deploy on high-performance global edge networks (Vercel, Cloudflare) and connect directly to your existing domain registrar (Namecheap, GoDaddy, PKNIC). We guide you through the process or configure it for you with zero markup.',
       },
     ],
-    relatedProjectSlugs: ['naqsh', 'zephyr', 'nowhere', 'hoor'],
+    relatedProjectSlugs: ['naqsh', 'zephyr', 'nowhere', 'hoors'],
   },
   {
     id: 'online-stores',
@@ -223,7 +223,7 @@ export const servicesData: ServiceItem[] = [
           'We configure complete COD workflows with automated phone/WhatsApp order confirmation hooks and courier tracking generation.',
       },
     ],
-    relatedProjectSlugs: ['naqsh', 'zephyr', 'nowhere', 'hoor'],
+    relatedProjectSlugs: ['naqsh', 'zephyr', 'nowhere', 'hoors'],
   },
   {
     id: 'landing-pages',
@@ -305,7 +305,7 @@ export const servicesData: ServiceItem[] = [
           'Typical turnaround for a complete custom landing page is 3 to 5 business days from receiving your project details.',
       },
     ],
-    relatedProjectSlugs: ['hoor', 'naqsh', 'zephyr'],
+    relatedProjectSlugs: ['hoors', 'naqsh', 'zephyr'],
   },
   {
     id: 'ai-assistants',

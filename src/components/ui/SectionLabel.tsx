@@ -13,8 +13,8 @@ export function SectionLabel({
 }: SectionLabelProps) {
   return (
     <span
-      className={`inline-block text-xs uppercase tracking-label font-semibold ${
-        light ? 'text-white/80' : 'text-petrol'
+      className={`inline-block text-xs uppercase tracking-label font-medium ${
+        light ? 'text-white/80' : 'text-petrol-bright'
       } ${className}`}
     >
       {children}

@@ -1,27 +1,47 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist } from 'next/font/google';
+import { Jost, Inter } from 'next/font/google';
 import './globals.css';
 
-const geist = Geist({
+const jost = Jost({
   subsets: ['latin'],
+  weight: ['400', '500'],
   display: 'swap',
-  variable: '--font-geist',
+  variable: '--font-jost',
 });
 
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  display: 'swap',
+  variable: '--font-inter',
+});
+
+const THEME_INIT_SCRIPT = `
+(function () {
+  try {
+    var stored = localStorage.getItem('theme');
+    var theme = stored === 'light' || stored === 'dark'
+      ? stored
+      : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {}
+})();
+`;
+
 export const viewport: Viewport = {
-  themeColor: '#F7F6F3',
+  themeColor: '#0B0B0B',
   width: 'device-width',
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://siatech.pk'),
+  metadataBase: new URL('https://siatechnologies.net'),
   title: {
     default: 'SIA Technologies — We build your website first. You pay once it’s live.',
     template: '%s · SIA Technologies',
   },
   description:
-    'Founder-led web and AI development studio in Karachi. We build your complete website or store first — you only pay once it is live and working.',
+    'Founder-led web, mobile app and AI studio in Karachi, working worldwide. We build your complete website or store first — you only pay once it is live and working.',
   keywords: [
     'website developer Karachi',
     'ecommerce website Pakistan',
@@ -31,12 +51,12 @@ export const metadata: Metadata = {
     'SIA Technologies',
     'web development studio Pakistan',
   ],
-  authors: [{ name: 'Syed Ibrahim Ali', url: 'https://siatech.pk' }],
+  authors: [{ name: 'Syed Ibrahim Ali', url: 'https://siatechnologies.net' }],
   creator: 'Syed Ibrahim Ali',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://siatech.pk',
+    url: 'https://siatechnologies.net',
     siteName: 'SIA Technologies',
     title: 'SIA Technologies — We build your website first. You pay once it’s live.',
     description:
@@ -68,8 +88,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={geist.variable}>
-      <body className="bg-paper text-charcoal antialiased selection:bg-petrol-tint selection:text-petrol min-h-screen flex flex-col font-sans">
+    <html lang="en" className={`${jost.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="bg-paper text-charcoal antialiased selection:bg-petrol-tint selection:text-petrol min-h-screen flex flex-col font-sans" suppressHydrationWarning>
         {children}
       </body>
     </html>

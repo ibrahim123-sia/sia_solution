@@ -13,10 +13,10 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-4">
             <Link
               href="/"
-              className="flex items-center gap-2 text-charcoal font-bold tracking-heading text-xl"
+              className="flex items-center gap-2 text-charcoal font-medium tracking-heading text-xl"
             >
               <span className="w-3 h-3 rounded-sm bg-petrol" />
-              <span>SIA <span className="font-semibold text-muted">Technologies</span></span>
+              <span>SIA <span className="font-medium text-muted">Technologies</span></span>
             </Link>
 
             <p className="text-sm text-muted leading-relaxed max-w-sm">
@@ -24,7 +24,7 @@ export function Footer() {
               No advance, no deposit.
             </p>
 
-            <p className="text-xs font-semibold uppercase tracking-label text-petrol">
+            <p className="text-xs font-medium uppercase tracking-label text-petrol-bright">
               {siteConfig.location}
             </p>
 
@@ -62,7 +62,7 @@ export function Footer() {
 
           {/* Column 2: Navigation */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs uppercase tracking-label font-semibold text-petrol">
+            <h4 className="text-xs uppercase tracking-label font-medium text-petrol-bright">
               Navigation
             </h4>
             <ul className="space-y-2 text-sm text-muted">
@@ -81,7 +81,7 @@ export function Footer() {
 
           {/* Column 3: Services */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs uppercase tracking-label font-semibold text-petrol">
+            <h4 className="text-xs uppercase tracking-label font-medium text-petrol-bright">
               Services
             </h4>
             <ul className="space-y-2 text-sm text-muted">
@@ -100,7 +100,7 @@ export function Footer() {
 
           {/* Column 4: Contact & Inquiries */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs uppercase tracking-label font-semibold text-petrol">
+            <h4 className="text-xs uppercase tracking-label font-medium text-petrol-bright">
               Direct Contact
             </h4>
             <div className="space-y-2 text-sm">
@@ -139,6 +139,9 @@ export function Footer() {
           <div className="flex items-center gap-6">
             <Link href="/privacy" className="hover:text-charcoal transition-colors">
               Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-charcoal transition-colors">
+              Terms
             </Link>
             <Link href="/contact" className="hover:text-charcoal transition-colors">
               Inquire

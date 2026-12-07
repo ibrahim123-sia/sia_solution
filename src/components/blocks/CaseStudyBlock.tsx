@@ -35,8 +35,8 @@ export function CaseStudyBlock({
           </div>
 
           {/* Shape A Petrol Band */}
-          <div className="bg-petrol text-white px-5 py-2.5 flex items-center justify-between text-xs uppercase tracking-label font-semibold select-none">
-            <span className="truncate">{project.brandName} · STOREFRONT</span>
+          <div className="bg-petrol text-white px-5 py-2.5 flex items-center justify-between text-xs uppercase tracking-label font-medium select-none">
+            <span className="truncate">{project.brandName} · {project.category.toUpperCase()}</span>
             <span className="flex items-center gap-1.5 shrink-0 text-white/90">
               <span className="w-2 h-2 rounded-full bg-live animate-pulse" />
               Live
@@ -52,10 +52,10 @@ export function CaseStudyBlock({
         >
           <div className="space-y-4">
             <div>
-              <span className="text-xs uppercase tracking-label font-semibold text-petrol">
+              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
                 {project.category}
               </span>
-              <h3 className="text-2xl font-bold tracking-heading text-charcoal mt-1">
+              <h3 className="text-2xl font-medium tracking-heading text-charcoal mt-1">
                 {project.title}
               </h3>
             </div>
@@ -80,7 +80,7 @@ export function CaseStudyBlock({
                     <p className="text-sm italic text-charcoal leading-snug">
                       &ldquo;{project.testimonial.quote}&rdquo;
                     </p>
-                    <p className="text-xs font-semibold text-muted">
+                    <p className="text-xs font-medium text-muted">
                       — {project.testimonial.author}, {project.testimonial.role}
                     </p>
                   </div>
@@ -105,7 +105,7 @@ export function CaseStudyBlock({
               href={`/work/${project.slug}`}
               variant="ghost"
               size="md"
-              className="gap-1.5 text-xs text-petrol hover:text-petrol-hover font-semibold"
+              className="gap-1.5 text-xs text-petrol-bright hover:text-petrol-hover font-medium"
             >
               <span>Case study</span>
               <ArrowRight className="w-3.5 h-3.5" />

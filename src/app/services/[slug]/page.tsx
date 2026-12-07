@@ -74,19 +74,19 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               '@type': 'ListItem',
               position: 1,
               name: 'Home',
-              item: 'https://siatech.pk',
+              item: 'https://siatechnologies.net',
             },
             {
               '@type': 'ListItem',
               position: 2,
               name: 'Services',
-              item: 'https://siatech.pk/services',
+              item: 'https://siatechnologies.net/services',
             },
             {
               '@type': 'ListItem',
               position: 3,
               name: service.title,
-              item: `https://siatech.pk/services/${service.slug}`,
+              item: `https://siatechnologies.net/services/${service.slug}`,
             },
           ],
         }}
@@ -99,7 +99,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           provider: {
             '@type': 'Organization',
             name: 'SIA Technologies',
-            url: 'https://siatech.pk',
+            url: 'https://siatechnologies.net',
           },
           areaServed: 'Worldwide',
         }}
@@ -119,12 +119,12 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               Services
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-charcoal font-semibold">{service.title}</span>
+            <span className="text-charcoal font-medium">{service.title}</span>
           </nav>
 
           <div className="space-y-4">
             <SectionLabel>{service.label} · SERVICE SPECIFICATION</SectionLabel>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-heading text-charcoal leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-heading text-charcoal leading-tight">
               {service.title}
             </h1>
             <p className="text-lg sm:text-xl text-muted leading-relaxed max-w-3xl">
@@ -155,7 +155,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <div className="bg-petrol-tint border border-petrol/20 rounded-card p-6 sm:p-8 flex items-start gap-4">
             <ShieldCheck className="w-6 h-6 text-petrol shrink-0 mt-1" />
             <div className="space-y-1">
-              <h2 className="text-base font-bold text-petrol uppercase tracking-label">
+              <h2 className="text-base font-medium text-petrol uppercase tracking-label">
                 How Build-First Applies To {service.title}
               </h2>
               <p className="text-sm text-charcoal leading-relaxed">
@@ -170,10 +170,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {/* Who It's For */}
           <section className="space-y-6">
             <div className="border-b border-hairline pb-4">
-              <span className="text-xs uppercase tracking-label font-semibold text-petrol">
+              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
                 01 · TARGET FIT
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-heading text-charcoal mt-1">
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal mt-1">
                 Who This Service Is Engineered For
               </h2>
             </div>
@@ -194,10 +194,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {/* What's Included */}
           <section className="space-y-6">
             <div className="border-b border-hairline pb-4">
-              <span className="text-xs uppercase tracking-label font-semibold text-petrol">
+              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
                 02 · DELIVERABLES & SPECS
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-heading text-charcoal mt-1">
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal mt-1">
                 Everything Included In The Build
               </h2>
             </div>
@@ -208,7 +208,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   key={cat.category}
                   className="bg-surface rounded-card border border-hairline p-6 space-y-4"
                 >
-                  <h3 className="text-base font-bold text-charcoal border-b border-hairline/60 pb-2">
+                  <h3 className="text-base font-medium text-charcoal border-b border-hairline/60 pb-2">
                     {cat.category}
                   </h3>
                   <ul className="space-y-2.5 text-xs sm:text-sm text-muted">
@@ -227,10 +227,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {/* Deep Dive Narrative */}
           <section className="space-y-8">
             <div className="border-b border-hairline pb-4">
-              <span className="text-xs uppercase tracking-label font-semibold text-petrol">
+              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
                 03 · ENGINEERING PRINCIPLES
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-heading text-charcoal mt-1">
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal mt-1">
                 Technical Deep Dive
               </h2>
             </div>
@@ -238,7 +238,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <div className="space-y-8 text-base text-muted leading-relaxed">
               {service.deepDive.map((section, idx) => (
                 <div key={idx} className="space-y-4">
-                  <h3 className="text-xl font-bold tracking-heading text-charcoal">
+                  <h3 className="text-xl font-medium tracking-heading text-charcoal">
                     {section.heading}
                   </h3>
                   {section.paragraphs.map((p, pIdx) => (
@@ -254,10 +254,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {/* Timeline */}
           <section className="space-y-6">
             <div className="border-b border-hairline pb-4">
-              <span className="text-xs uppercase tracking-label font-semibold text-petrol">
+              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
                 04 · TIMELINE & MILESTONES
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-heading text-charcoal mt-1">
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal mt-1">
                 How We Ship In Days, Not Months
               </h2>
             </div>
@@ -269,7 +269,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-6"
                 >
                   <div className="w-48 shrink-0">
-                    <span className="text-sm font-bold text-charcoal">
+                    <span className="text-sm font-medium text-charcoal">
                       {phase.phase}
                     </span>
                   </div>
@@ -279,7 +279,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     </span>
                   </div>
                   <div className="shrink-0">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-chip bg-paper text-petrol border border-hairline">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-chip bg-paper text-petrol-bright border border-hairline">
                       <Clock className="w-3 h-3" />
                       {phase.duration}
                     </span>
@@ -293,10 +293,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {relatedProjects.length > 0 && (
             <section className="space-y-6">
               <div className="border-b border-hairline pb-4">
-                <span className="text-xs uppercase tracking-label font-semibold text-petrol">
+                <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
                   05 · LIVE PROOF
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-heading text-charcoal mt-1">
+                <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal mt-1">
                   Related Live Projects
                 </h2>
               </div>
@@ -317,7 +317,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                       />
                     </div>
                     <div>
-                      <h3 className="text-base font-bold text-charcoal">
+                      <h3 className="text-base font-medium text-charcoal">
                         {project.title}
                       </h3>
                       <p className="text-xs text-muted line-clamp-2 mt-1">
@@ -327,7 +327,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     <div className="pt-2 flex items-center justify-between">
                       <Link
                         href={`/work/${project.slug}`}
-                        className="text-xs font-semibold text-petrol hover:text-petrol-hover inline-flex items-center gap-1"
+                        className="text-xs font-medium text-petrol-bright hover:text-petrol-hover inline-flex items-center gap-1"
                       >
                         <span>Case study</span>
                         <ArrowRight className="w-3 h-3" />
@@ -350,10 +350,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {/* Service FAQ */}
           <section id="faqs" className="space-y-6">
             <div className="border-b border-hairline pb-4">
-              <span className="text-xs uppercase tracking-label font-semibold text-petrol">
+              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
                 06 · QUESTIONS & ANSWERS
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-heading text-charcoal mt-1">
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal mt-1">
                 Frequently Asked Questions
               </h2>
             </div>
@@ -365,7 +365,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <div className="pt-8 border-t border-hairline">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-charcoal transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-charcoal transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to all services</span>
@@ -378,7 +378,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <PetrolBlock>
             <div className="text-center space-y-6 max-w-3xl mx-auto">
               <SectionLabel light>BUILD FIRST · ZERO ADVANCE</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-heading text-white">
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-white">
                 Ready to build your {service.title.toLowerCase()}?
               </h2>
               <p className="text-base text-white/85">
@@ -389,7 +389,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   href={`/contact?service=${service.slug}`}
                   size="lg"
                   variant="outline-white"
-                  className="bg-white text-petrol hover:bg-white/90 font-semibold"
+                  className="bg-white text-petrol hover:bg-white/90 font-medium"
                 >
                   Start your {service.title}
                 </Button>

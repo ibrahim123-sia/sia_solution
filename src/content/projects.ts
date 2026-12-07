@@ -5,7 +5,7 @@ export interface CaseStudy {
   brandName: string;
   client: string;
   clientRole: string;
-  category: 'Online Store' | 'Business Website' | 'AI Assistant';
+  category: 'Online Store' | 'Business Website' | 'Landing Page' | 'AI Assistant';
   oneLiner: string;
   coverImage: string;
   galleryImages: { url: string; caption: string }[];
@@ -251,74 +251,74 @@ export const clientProjects: CaseStudy[] = [
     },
   },
   {
-    id: 'hoor',
-    slug: 'hoor',
-    title: 'Hoor — Women’s Clothing Store',
-    brandName: 'Hoor',
+    id: 'hoors',
+    slug: 'hoors',
+    title: 'Hoors — Fashion Landing Page',
+    brandName: 'Hoors',
     client: 'Yasmeen Hamid',
-    clientRole: 'Founder, Hoor',
-    category: 'Online Store',
+    clientRole: 'Founder, Hoors',
+    category: 'Landing Page',
     oneLiner:
-      'A storefront for Hoor’s clothing line featuring curated collections, product zooms, cart drawer, and newsletter capture.',
+      'A single conversion-focused landing page for a clothing line that sells through direct conversation, with a curated collection display and a one-tap WhatsApp ordering action.',
     coverImage: '/images/projects/hoor-hero.jpeg',
     galleryImages: [
       {
         url: '/images/projects/hoor-hero.jpeg',
-        caption: 'Clean storefront hero with quick access to featured arrivals',
+        caption: 'Landing page hero with quick access to featured arrivals',
       },
       {
         url: '/images/projects/hoor-product.jpeg',
-        caption: 'Product view with fabric specifications, care instructions, and instant cart drawer',
+        caption: 'Product detail view with fabric specifications and care instructions',
       },
       {
         url: '/images/projects/hoor-newsletter.jpeg',
-        caption: 'Newsletter retention section with customer lead capture integration',
+        caption: 'Curated collection section leading straight into the WhatsApp ordering action',
       },
     ],
-    technologies: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express'],
+    technologies: ['React', 'Vite', 'Tailwind CSS'],
     liveUrl: 'https://hoorfatima.vercel.app/',
     githubUrl: 'https://github.com/ibrahim123-sia/Hoor',
     brief:
-      'Hoor required an elegant, fast-loading digital boutique showcasing seasonal pret and unstitched women’s collections with straightforward WhatsApp and online ordering options.',
+      'Hoors needed a single, fast-loading page to showcase seasonal pret and unstitched women’s collections and drive every visitor straight into a WhatsApp conversation to order — no cart, no checkout, because the business sells through direct conversation.',
     challenge:
-      'The brand’s target demographic shops almost exclusively on smartphones via Instagram and WhatsApp links. Page speed and clear imagery were critical for preventing bounces.',
+      'The brand’s target demographic shops almost exclusively on smartphones via Instagram and WhatsApp links. The page needed to load instantly and make ordering a single tap away, without the overhead of a full storefront the business didn’t need.',
     whatWeBuilt: [
       {
-        title: 'Mobile-First Boutique Design',
+        title: 'Curated Collection Display',
+        description:
+          'A single scrolling page presenting the current collection in a clear, mobile-first grid with no navigation overhead.',
+      },
+      {
+        title: 'Product Detail Views',
+        description:
+          'Expandable product views showing fabric, sizing, and care details without leaving the page.',
+      },
+      {
+        title: 'Direct WhatsApp Ordering Action',
+        description:
+          'One-tap button prepopulating a WhatsApp message with the selected item and size, replacing a cart and checkout entirely.',
+      },
+      {
+        title: 'Mobile-First Single-Page Build',
         description:
           'Custom layout optimized specifically for thumb-reach and fast image viewing on mobile devices.',
       },
-      {
-        title: 'Slide-Over Cart Drawer',
-        description:
-          'Non-intrusive cart slide-out allowing customers to review totals and edit quantities without leaving the catalog.',
-      },
-      {
-        title: 'Direct WhatsApp Ordering Hook',
-        description:
-          'One-tap button prepopulating WhatsApp messages with selected item titles, sizes, and cart links.',
-      },
-      {
-        title: 'Customer Email Newsletter Capture',
-        description:
-          'Clean lead capture module for building an owned audience for future seasonal drops.',
-      },
     ],
     stackDetails: [
-      { layer: 'Frontend', tool: 'React + Vite', purpose: 'Extremely lightweight, zero-bloat client application' },
+      { layer: 'Frontend', tool: 'React + Vite', purpose: 'Extremely lightweight, zero-bloat single-page application' },
       { layer: 'Styling', tool: 'Tailwind CSS', purpose: 'Bespoke warm-neutral styling with high contrast readability' },
       { layer: 'Deployment', tool: 'Vercel Edge', purpose: 'Global CDN distribution for fast image delivery' },
     ],
     results: [
       'Built and demonstrated live to the client before any contractual payment was requested.',
-      'Immediate increase in completed orders via direct WhatsApp checkout integration.',
+      'Every product view routes directly into a WhatsApp order — no abandoned carts, because there is no cart.',
       'Lighthouse mobile performance score exceeding 95 on initial audit.',
     ],
     testimonial: {
       quote:
-        'SIA Technologies understood exactly what Hoor needed — the site looks premium and my customers keep complimenting how easy it is to shop on it.',
+        'SIA Technologies understood exactly what Hoors needed — the page looks premium and my customers keep complimenting how easy it is to order straight from it.',
       author: 'Yasmeen Hamid',
-      role: 'Founder, Hoor',
+      role: 'Founder, Hoors',
     },
   },
 ];

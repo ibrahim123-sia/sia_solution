@@ -19,10 +19,10 @@ export function BrowserFrame({
 }: BrowserFrameProps) {
   return (
     <div
-      className={`rounded-xl border border-hairline bg-surface shadow-2xl shadow-charcoal/10 overflow-hidden w-full max-w-4xl mx-auto transition-transform duration-300 ${className}`}
+      className={`rounded-xl border border-hairline bg-surface shadow-2xl shadow-black/20 overflow-hidden w-full max-w-4xl mx-auto transition-transform duration-300 ${className}`}
     >
       {/* Browser Chrome Header */}
-      <div className="bg-[#EFECE6] border-b border-hairline px-4 py-3 flex items-center justify-between gap-4 select-none">
+      <div className="bg-surface2 border-b border-hairline px-4 py-3 flex items-center justify-between gap-4 select-none">
         {/* Window controls */}
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full bg-[#FF5F56] border border-[#E0443E]" />

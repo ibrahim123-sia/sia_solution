@@ -69,7 +69,7 @@ function ContactFormInner() {
         <div className="w-14 h-14 rounded-full bg-live/10 text-live flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-8 h-8" />
         </div>
-        <h3 className="text-2xl font-bold tracking-heading text-charcoal">
+        <h3 className="text-2xl font-medium tracking-heading text-charcoal">
           Message Received
         </h3>
         <p className="text-sm sm:text-base text-muted max-w-md mx-auto leading-relaxed">
@@ -91,7 +91,7 @@ function ContactFormInner() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="border-b border-hairline pb-4">
-        <h2 className="text-xl font-bold tracking-heading text-charcoal">
+        <h2 className="text-xl font-medium tracking-heading text-charcoal">
           Project Inquiry Form
         </h2>
         <p className="text-xs text-muted mt-1">
@@ -116,7 +116,7 @@ function ContactFormInner() {
         <div className="space-y-1.5">
           <label
             htmlFor="name"
-            className="text-xs uppercase tracking-label font-semibold text-charcoal block"
+            className="text-xs uppercase tracking-label font-medium text-charcoal block"
           >
             Your Name *
           </label>
@@ -136,7 +136,7 @@ function ContactFormInner() {
         <div className="space-y-1.5">
           <label
             htmlFor="email"
-            className="text-xs uppercase tracking-label font-semibold text-charcoal block"
+            className="text-xs uppercase tracking-label font-medium text-charcoal block"
           >
             Email Address *
           </label>
@@ -158,7 +158,7 @@ function ContactFormInner() {
         <div className="space-y-1.5">
           <label
             htmlFor="business"
-            className="text-xs uppercase tracking-label font-semibold text-charcoal block"
+            className="text-xs uppercase tracking-label font-medium text-charcoal block"
           >
             Business / Brand Name
           </label>
@@ -177,7 +177,7 @@ function ContactFormInner() {
         <div className="space-y-1.5">
           <label
             htmlFor="service"
-            className="text-xs uppercase tracking-label font-semibold text-charcoal block"
+            className="text-xs uppercase tracking-label font-medium text-charcoal block"
           >
             Service Interest
           </label>
@@ -201,7 +201,7 @@ function ContactFormInner() {
       <div className="space-y-1.5">
         <label
           htmlFor="message"
-          className="text-xs uppercase tracking-label font-semibold text-charcoal block"
+          className="text-xs uppercase tracking-label font-medium text-charcoal block"
         >
           Project Details & Goals *
         </label>
@@ -219,7 +219,7 @@ function ContactFormInner() {
       </div>
 
       {status === 'error' && (
-        <div className="p-3 rounded-card bg-red-50 border border-red-200 text-xs text-red-700">
+        <div className="p-3 rounded-card bg-red-500/10 border border-red-500/30 text-xs text-red-400">
           {errorMessage}
         </div>
       )}
@@ -264,7 +264,7 @@ export default function ContactPage() {
         {/* Header Hero */}
         <div className="space-y-4 max-w-3xl mb-12">
           <SectionLabel>START A PROJECT</SectionLabel>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-heading text-charcoal">
+          <h1 className="text-4xl sm:text-5xl font-medium tracking-heading text-charcoal">
             Tell us about your brand. <span className="text-petrol">We’ll build it first.</span>
           </h1>
           <p className="text-base sm:text-lg text-muted leading-relaxed">
@@ -276,7 +276,7 @@ export default function ContactPage() {
           {/* Left: Contact Info & Direct Links */}
           <div className="lg:col-span-5 space-y-8">
             <div className="bg-surface rounded-card border border-hairline p-7 space-y-6">
-              <h2 className="text-xl font-bold tracking-heading text-charcoal">
+              <h2 className="text-xl font-medium tracking-heading text-charcoal">
                 Direct Channels
               </h2>
 
@@ -291,10 +291,10 @@ export default function ContactPage() {
                     <MessageCircle className="w-5 h-5" />
                   </div>
                   <div className="space-y-0.5">
-                    <span className="text-xs uppercase tracking-label font-semibold text-petrol block">
+                    <span className="text-xs uppercase tracking-label font-medium text-petrol-bright block">
                       WhatsApp Direct
                     </span>
-                    <span className="text-sm font-bold text-charcoal group-hover:text-petrol transition-colors">
+                    <span className="text-sm font-medium text-charcoal group-hover:text-petrol transition-colors">
                       {siteConfig.phone}
                     </span>
                     <span className="text-xs text-muted block">
@@ -311,10 +311,10 @@ export default function ContactPage() {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="space-y-0.5">
-                    <span className="text-xs uppercase tracking-label font-semibold text-petrol block">
+                    <span className="text-xs uppercase tracking-label font-medium text-petrol-bright block">
                       Business Email
                     </span>
-                    <span className="text-sm font-bold text-charcoal group-hover:text-petrol transition-colors">
+                    <span className="text-sm font-medium text-charcoal group-hover:text-petrol transition-colors">
                       {siteConfig.email}
                     </span>
                     <span className="text-xs text-muted block">
@@ -326,11 +326,11 @@ export default function ContactPage() {
 
               {/* Guarantees */}
               <div className="pt-4 border-t border-hairline space-y-3">
-                <div className="flex items-center gap-2 text-xs font-semibold text-charcoal">
+                <div className="flex items-center gap-2 text-xs font-medium text-charcoal">
                   <Clock className="w-4 h-4 text-petrol" />
                   <span>Response time: under 4 hours</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-semibold text-charcoal">
+                <div className="flex items-center gap-2 text-xs font-medium text-charcoal">
                   <ShieldCheck className="w-4 h-4 text-live" />
                   <span>Zero advance deposit required</span>
                 </div>
@@ -339,10 +339,10 @@ export default function ContactPage() {
 
             {/* Location Line */}
             <div className="p-6 rounded-card bg-paper border border-hairline space-y-1">
-              <span className="text-xs font-bold uppercase tracking-label text-petrol block">
+              <span className="text-xs font-medium uppercase tracking-label text-petrol-bright block">
                 Studio Location
               </span>
-              <p className="text-sm font-semibold text-charcoal">
+              <p className="text-sm font-medium text-charcoal">
                 {siteConfig.location}
               </p>
               <p className="text-xs text-muted">

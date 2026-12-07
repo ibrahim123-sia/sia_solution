@@ -35,7 +35,7 @@ export default function ServicesOverviewPage() {
         <section className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto mb-16 space-y-6">
           <div className="max-w-3xl space-y-4">
             <SectionLabel>OUR SERVICES & EXPERTISE</SectionLabel>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-heading text-charcoal leading-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-heading text-charcoal leading-tight">
               Engineering websites that turn visitors into <span className="text-petrol">customers</span>.
             </h1>
             <p className="text-lg text-muted leading-relaxed">
@@ -48,7 +48,7 @@ export default function ServicesOverviewPage() {
             <div className="flex items-center gap-3 p-4 rounded-card bg-surface border border-hairline">
               <ShieldCheck className="w-5 h-5 text-live shrink-0" />
               <div>
-                <span className="block text-xs font-bold uppercase tracking-label text-charcoal">
+                <span className="block text-xs font-medium uppercase tracking-label text-charcoal">
                   Zero Advance
                 </span>
                 <span className="text-xs text-muted">Pay only after live launch</span>
@@ -58,7 +58,7 @@ export default function ServicesOverviewPage() {
             <div className="flex items-center gap-3 p-4 rounded-card bg-surface border border-hairline">
               <Zap className="w-5 h-5 text-petrol shrink-0" />
               <div>
-                <span className="block text-xs font-bold uppercase tracking-label text-charcoal">
+                <span className="block text-xs font-medium uppercase tracking-label text-charcoal">
                   Sub-Second Speed
                 </span>
                 <span className="text-xs text-muted">Core Web Vitals optimized</span>
@@ -68,7 +68,7 @@ export default function ServicesOverviewPage() {
             <div className="flex items-center gap-3 p-4 rounded-card bg-surface border border-hairline">
               <CheckCircle2 className="w-5 h-5 text-petrol shrink-0" />
               <div>
-                <span className="block text-xs font-bold uppercase tracking-label text-charcoal">
+                <span className="block text-xs font-medium uppercase tracking-label text-charcoal">
                   Direct Founder Build
                 </span>
                 <span className="text-xs text-muted">No agency middlemen</span>
@@ -89,15 +89,15 @@ export default function ServicesOverviewPage() {
                 {/* Left: Info */}
                 <div className="lg:col-span-7 space-y-5">
                   <div className="flex items-center gap-3">
-                    <span className="w-7 h-7 rounded-chip bg-petrol-tint text-petrol font-mono text-xs font-bold flex items-center justify-center">
+                    <span className="w-7 h-7 rounded-chip bg-petrol-tint text-petrol-bright font-mono text-xs font-medium flex items-center justify-center">
                       0{index + 1}
                     </span>
-                    <span className="text-xs uppercase tracking-label font-semibold text-petrol">
+                    <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
                       {service.label}
                     </span>
                   </div>
 
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-heading text-charcoal">
+                  <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal">
                     {service.title}
                   </h2>
 
@@ -107,7 +107,7 @@ export default function ServicesOverviewPage() {
 
                   {/* Target Audience */}
                   <div className="space-y-2 pt-2">
-                    <span className="text-xs uppercase tracking-label font-semibold text-charcoal/70 block">
+                    <span className="text-xs uppercase tracking-label font-medium text-charcoal/70 block">
                       Best suited for:
                     </span>
                     <ul className="space-y-1.5 text-xs sm:text-sm text-muted">
@@ -124,7 +124,7 @@ export default function ServicesOverviewPage() {
                 {/* Right: Deliverables & Action */}
                 <div className="lg:col-span-5 bg-paper rounded-card border border-hairline p-6 space-y-6 flex flex-col justify-between h-full">
                   <div className="space-y-4">
-                    <span className="text-xs uppercase tracking-label font-semibold text-charcoal/80 block">
+                    <span className="text-xs uppercase tracking-label font-medium text-charcoal/80 block">
                       Key Deliverables
                     </span>
                     <ul className="space-y-2.5 text-xs sm:text-sm text-charcoal">
@@ -140,7 +140,7 @@ export default function ServicesOverviewPage() {
                   <div className="pt-4 border-t border-hairline/60 flex items-center justify-between gap-4">
                     <Link
                       href={`/services/${service.slug}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-petrol hover:text-petrol-hover transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-petrol-bright hover:text-petrol-hover transition-colors"
                     >
                       <span>Full service details & specs</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -165,7 +165,7 @@ export default function ServicesOverviewPage() {
           <PetrolBlock>
             <div className="text-center space-y-6 max-w-3xl mx-auto">
               <SectionLabel light>BUILD-FIRST GUARANTEE</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-heading text-white">
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-white">
                 Not sure which service fits your project?
               </h2>
               <p className="text-base text-white/85">
@@ -176,7 +176,7 @@ export default function ServicesOverviewPage() {
                   href="/contact"
                   size="lg"
                   variant="outline-white"
-                  className="bg-white text-petrol hover:bg-white/90 font-semibold"
+                  className="bg-white text-petrol hover:bg-white/90 font-medium"
                 >
                   Start a project
                 </Button>

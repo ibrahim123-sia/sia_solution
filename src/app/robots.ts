@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/'],
     },
-    sitemap: 'https://siatech.pk/sitemap.xml',
+    sitemap: 'https://siatechnologies.net/sitemap.xml',
   };
 }

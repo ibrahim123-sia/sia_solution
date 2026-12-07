@@ -4,20 +4,36 @@
 
 @layer base {
   :root {
-    --bg-paper: #F7F6F3;
-    --bg-surface: #FFFFFF;
-    --text-charcoal: #241F1B;
+    --bg: #0B0B0B;
+    --surface: #141414;
+    --surface-2: #1C1C1C;
+    --border: #262626;
+    --text: #F7F6F3;
+    --text-muted: #8A8178;
+    --accent: #16636A;
+    --accent-bright: #3BAEB8;
+    --accent-tint: rgba(59, 174, 184, 0.12);
+    --live: #2FA968;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  [data-theme='light'] {
+    --bg: #F7F6F3;
+    --surface: #FFFFFF;
+    --surface-2: #EFEDE8;
+    --border: #E5E3DD;
+    --text: #241F1B;
     --text-muted: #7C736A;
-    --border-hairline: #E5E3DD;
-    --accent-petrol: #16636A;
-    --accent-petrol-hover: #0E4A50;
-    --accent-petrol-tint: #E9F1F1;
-    --accent-live: #1E7A4B;
+    --accent: #16636A;
+    --accent-bright: #0F4A50;
+    --accent-tint: #E9F1F1;
+    --live: #1E7A4B;
+    --shadow: rgba(36, 31, 27, 0.08);
   }
 
   html {
-    background-color: var(--bg-paper);
-    color: var(--text-charcoal);
+    background-color: var(--bg);
+    color: var(--text);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -26,22 +42,27 @@
   }
 
   body {
-    background-color: var(--bg-paper);
-    color: var(--text-charcoal);
+    background-color: var(--bg);
+    color: var(--text);
     font-size: 16px;
     line-height: 1.6;
     min-height: 100vh;
     overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  /* Accessible visible focus rings: 2px petrol, 2px offset */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-jost), var(--font-inter), system-ui, sans-serif;
+  }
+
+  /* Accessible visible focus rings: 2px accent-bright, 2px offset */
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px var(--bg-paper), 0 0 0 4px var(--accent-petrol);
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-bright);
   }
 
   /* Respect prefers-reduced-motion */
@@ -56,4 +77,3 @@
     }
   }
 }
-

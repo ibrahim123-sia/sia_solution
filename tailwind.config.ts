@@ -9,18 +9,24 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-jost)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
+      },
       colors: {
-        paper: '#F7F6F3',
-        surface: '#FFFFFF',
-        charcoal: '#241F1B',
-        muted: '#7C736A',
-        hairline: '#E5E3DD',
+        paper: 'var(--bg)',
+        surface: 'var(--surface)',
+        surface2: 'var(--surface-2)',
+        charcoal: 'var(--text)',
+        muted: 'var(--text-muted)',
+        hairline: 'var(--border)',
         petrol: {
-          DEFAULT: '#16636A',
-          hover: '#0E4A50',
-          tint: '#E9F1F1',
+          DEFAULT: 'var(--accent)',
+          hover: 'var(--accent-bright)',
+          bright: 'var(--accent-bright)',
+          tint: 'var(--accent-tint)',
         },
-        live: '#1E7A4B',
+        live: 'var(--live)',
       },
       borderRadius: {
         card: '8px',

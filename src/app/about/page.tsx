@@ -34,7 +34,7 @@ export default function AboutPage() {
         {/* Hero Section */}
         <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <SectionLabel>FOUNDER-LED STUDIO</SectionLabel>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-heading text-charcoal leading-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-medium tracking-heading text-charcoal leading-tight">
             We build everything directly. <span className="text-petrol">No middlemen.</span>
           </h1>
           <p className="text-lg sm:text-xl text-muted leading-relaxed max-w-3xl">
@@ -47,7 +47,7 @@ export default function AboutPage() {
           <div className="bg-surface rounded-card border border-hairline p-8 sm:p-10 space-y-6">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-6 h-6 text-petrol" />
-              <h2 className="text-2xl font-bold tracking-heading text-charcoal">
+              <h2 className="text-2xl font-medium tracking-heading text-charcoal">
                 Why We Build First Before You Pay
               </h2>
             </div>
@@ -69,7 +69,7 @@ export default function AboutPage() {
           <div className="space-y-6">
             <div className="border-b border-hairline pb-4">
               <SectionLabel>OUR COMMITMENTS</SectionLabel>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-heading text-charcoal mt-1">
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal mt-1">
                 Studio Principles
               </h2>
             </div>
@@ -79,7 +79,7 @@ export default function AboutPage() {
                 <div className="w-10 h-10 rounded-chip bg-petrol-tint flex items-center justify-center text-petrol">
                   <UserCheck className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-charcoal">
+                <h3 className="text-lg font-medium text-charcoal">
                   Direct Founder Communication
                 </h3>
                 <p className="text-sm text-muted leading-relaxed">
@@ -91,7 +91,7 @@ export default function AboutPage() {
                 <div className="w-10 h-10 rounded-chip bg-petrol-tint flex items-center justify-center text-petrol">
                   <Code className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-charcoal">
+                <h3 className="text-lg font-medium text-charcoal">
                   Zero Template Bloat
                 </h3>
                 <p className="text-sm text-muted leading-relaxed">
@@ -103,7 +103,7 @@ export default function AboutPage() {
                 <div className="w-10 h-10 rounded-chip bg-petrol-tint flex items-center justify-center text-petrol">
                   <Zap className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-charcoal">
+                <h3 className="text-lg font-medium text-charcoal">
                   Shipped in Days, Not Months
                 </h3>
                 <p className="text-sm text-muted leading-relaxed">
@@ -115,7 +115,7 @@ export default function AboutPage() {
                 <div className="w-10 h-10 rounded-chip bg-petrol-tint flex items-center justify-center text-petrol">
                   <Globe className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-charcoal">
+                <h3 className="text-lg font-medium text-charcoal">
                   100% Code Ownership
                 </h3>
                 <p className="text-sm text-muted leading-relaxed">
@@ -131,7 +131,7 @@ export default function AboutPage() {
           <PetrolBlock>
             <div className="text-center space-y-6 max-w-3xl mx-auto">
               <SectionLabel light>START A CONVERSATION</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-heading text-white">
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-white">
                 Let&apos;s build your website first.
               </h2>
               <p className="text-base text-white/85">
@@ -142,7 +142,7 @@ export default function AboutPage() {
                   href="/contact"
                   size="lg"
                   variant="outline-white"
-                  className="bg-white text-petrol hover:bg-white/90 font-semibold"
+                  className="bg-white text-petrol hover:bg-white/90 font-medium"
                 >
                   Start a project
                 </Button>

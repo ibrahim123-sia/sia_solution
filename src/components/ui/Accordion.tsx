@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 export interface AccordionItemData {
   id: string;
@@ -22,6 +22,7 @@ export function Accordion({
   allowMultiple = false,
 }: AccordionProps) {
   const [openIds, setOpenIds] = useState<string[]>([]);
+  const prefersReducedMotion = useReducedMotion();
 
   const toggleItem = (id: string) => {
     if (allowMultiple) {
@@ -45,7 +46,7 @@ export function Accordion({
               aria-expanded={isOpen}
               className="w-full flex items-center justify-between gap-4 text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol focus-visible:ring-offset-2 py-1"
             >
-              <span className="text-base md:text-lg font-semibold tracking-tight text-charcoal group-hover:text-petrol transition-colors duration-150">
+              <span className="text-base md:text-lg font-medium tracking-tight text-charcoal group-hover:text-petrol transition-colors duration-150">
                 {item.question}
               </span>
               <span
@@ -63,7 +64,7 @@ export function Accordion({
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
                   <p className="pt-3 text-sm md:text-base text-muted leading-relaxed max-w-prose">

@@ -74,19 +74,19 @@ export default async function CaseStudyPage({ params }: PageProps) {
               '@type': 'ListItem',
               position: 1,
               name: 'Home',
-              item: 'https://siatech.pk',
+              item: 'https://siatechnologies.net',
             },
             {
               '@type': 'ListItem',
               position: 2,
               name: 'Work',
-              item: 'https://siatech.pk/work',
+              item: 'https://siatechnologies.net/work',
             },
             {
               '@type': 'ListItem',
               position: 3,
               name: project.brandName,
-              item: `https://siatech.pk/work/${project.slug}`,
+              item: `https://siatechnologies.net/work/${project.slug}`,
             },
           ],
         }}
@@ -106,12 +106,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
               Work
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-charcoal font-semibold">{project.brandName}</span>
+            <span className="text-charcoal font-medium">{project.brandName}</span>
           </nav>
 
           <div className="space-y-3">
             <SectionLabel>{project.category} · CASE STUDY</SectionLabel>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-heading text-charcoal">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-heading text-charcoal">
               {project.title}
             </h1>
             <p className="text-lg text-muted leading-relaxed max-w-2xl">
@@ -122,7 +122,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           {/* Quick Meta Row */}
           <div className="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-muted">Client:</span>
+              <span className="text-xs font-medium text-muted">Client:</span>
               <span className="text-xs font-medium text-charcoal">{project.client} ({project.clientRole})</span>
             </div>
 
@@ -134,7 +134,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 size="sm"
                 className="gap-1.5"
               >
-                <span>View live store</span>
+                <span>View live site</span>
                 <ExternalLink className="w-3 h-3" />
               </Button>
               <Button
@@ -164,8 +164,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 priority
               />
             </div>
-            <div className="bg-petrol text-white px-5 py-3 flex items-center justify-between text-xs uppercase tracking-label font-semibold">
-              <span>{project.brandName} · PRODUCTION STOREFRONT</span>
+            <div className="bg-petrol text-white px-5 py-3 flex items-center justify-between text-xs uppercase tracking-label font-medium">
+              <span>{project.brandName} · {project.category.toUpperCase()}</span>
               <span className="flex items-center gap-1.5 text-white/90">
                 <span className="w-2 h-2 rounded-full bg-live animate-pulse" />
                 Live on Vercel
@@ -179,10 +179,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
           {/* Section: The Brief & Challenge */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
             <div className="bg-surface rounded-card border border-hairline p-7 space-y-3">
-              <span className="text-xs uppercase tracking-label font-semibold text-petrol">
+              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
                 01 · THE BRIEF
               </span>
-              <h2 className="text-xl font-bold tracking-heading text-charcoal">
+              <h2 className="text-xl font-medium tracking-heading text-charcoal">
                 Client Objective
               </h2>
               <p className="text-sm text-muted leading-relaxed">
@@ -191,10 +191,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </div>
 
             <div className="bg-surface rounded-card border border-hairline p-7 space-y-3">
-              <span className="text-xs uppercase tracking-label font-semibold text-petrol">
+              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
                 02 · THE CHALLENGE
               </span>
-              <h2 className="text-xl font-bold tracking-heading text-charcoal">
+              <h2 className="text-xl font-medium tracking-heading text-charcoal">
                 Engineering Constraints
               </h2>
               <p className="text-sm text-muted leading-relaxed">
@@ -206,10 +206,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
           {/* Section: What We Built */}
           <div className="space-y-8">
             <div className="border-b border-hairline pb-4">
-              <span className="text-xs uppercase tracking-label font-semibold text-petrol">
+              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
                 03 · IMPLEMENTATION
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-heading text-charcoal mt-1">
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal mt-1">
                 What We Built
               </h2>
             </div>
@@ -221,10 +221,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   className="bg-surface rounded-card border border-hairline p-6 space-y-2"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-petrol-tint text-petrol font-mono text-xs font-bold flex items-center justify-center">
+                    <span className="w-5 h-5 rounded-full bg-petrol-tint text-petrol-bright font-mono text-xs font-medium flex items-center justify-center">
                       {idx + 1}
                     </span>
-                    <h3 className="text-base font-bold text-charcoal">
+                    <h3 className="text-base font-medium text-charcoal">
                       {feature.title}
                     </h3>
                   </div>
@@ -238,7 +238,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             {/* Gallery Screenshots */}
             {project.galleryImages.length > 1 && (
               <div className="space-y-6 pt-6">
-                <h3 className="text-sm uppercase tracking-label font-semibold text-muted">
+                <h3 className="text-sm uppercase tracking-label font-medium text-muted">
                   Interface Breakdown
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -269,10 +269,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
           {/* Section: The Stack */}
           <div className="space-y-6">
             <div className="border-b border-hairline pb-4">
-              <span className="text-xs uppercase tracking-label font-semibold text-petrol">
+              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
                 04 · ARCHITECTURE
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-heading text-charcoal mt-1">
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal mt-1">
                 Technology Stack & Rationale
               </h2>
             </div>
@@ -284,12 +284,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6"
                 >
                   <div className="w-32 shrink-0">
-                    <span className="text-xs font-semibold uppercase tracking-label text-petrol">
+                    <span className="text-xs font-medium uppercase tracking-label text-petrol-bright">
                       {item.layer}
                     </span>
                   </div>
                   <div className="w-48 shrink-0">
-                    <span className="text-sm font-bold text-charcoal">
+                    <span className="text-sm font-medium text-charcoal">
                       {item.tool}
                     </span>
                   </div>
@@ -306,10 +306,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
           {/* Section: Factual Results */}
           <div className="space-y-6">
             <div className="border-b border-hairline pb-4">
-              <span className="text-xs uppercase tracking-label font-semibold text-petrol">
+              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
                 05 · RESULTS
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-heading text-charcoal mt-1">
+              <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal mt-1">
                 Factual Outcomes
               </h2>
             </div>
@@ -337,7 +337,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   <p className="text-base sm:text-lg italic font-medium text-charcoal leading-relaxed">
                     &ldquo;{project.testimonial.quote}&rdquo;
                   </p>
-                  <p className="text-xs font-bold uppercase tracking-label text-petrol">
+                  <p className="text-xs font-medium uppercase tracking-label text-petrol-bright">
                     — {project.testimonial.author}, {project.testimonial.role}
                   </p>
                 </div>
@@ -349,7 +349,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <div className="pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-6">
             <Link
               href="/work"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-charcoal transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-charcoal transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to all projects</span>
@@ -357,7 +357,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
             <Link
               href={`/work/${nextProject.slug}`}
-              className="inline-flex items-center gap-2 text-sm font-bold text-petrol hover:text-petrol-hover transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-petrol hover:text-petrol-hover transition-colors"
             >
               <span>Next project: {nextProject.brandName}</span>
               <ArrowRight className="w-4 h-4" />
@@ -370,20 +370,20 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <PetrolBlock>
             <div className="text-center space-y-6 max-w-3xl mx-auto">
               <SectionLabel light>BUILD-FIRST PROMISE</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-heading text-white">
-                Want a store like {project.brandName}?
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-white">
+                Want something like {project.brandName}?
               </h2>
               <p className="text-base text-white/85">
-                We will build your complete online store before you pay anything. No advance, zero deposit.
+                We will build your complete website before you pay anything. No advance, zero deposit.
               </p>
               <div className="pt-2">
                 <Button
                   href="/contact"
                   size="lg"
                   variant="outline-white"
-                  className="bg-white text-petrol hover:bg-white/90 font-semibold"
+                  className="bg-white text-petrol hover:bg-white/90 font-medium"
                 >
-                  Start your store
+                  Start a project
                 </Button>
               </div>
             </div>

@@ -1,17 +1,21 @@
 import type { MetadataRoute } from 'next';
 import { clientProjects } from '@/content/projects';
 import { servicesData } from '@/content/services';
+import { getAllPosts } from '@/lib/mdx';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://siatech.pk';
+  const baseUrl = 'https://siatechnologies.net';
 
   const staticPages = [
     '',
     '/work',
     '/services',
+    '/labs',
+    '/blog',
     '/about',
     '/contact',
     '/privacy',
+    '/terms',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
@@ -33,5 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticPages, ...servicePages, ...projectPages];
+  const blogPages = getAllPosts().map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }));
+
+  return [...staticPages, ...servicePages, ...projectPages, ...blogPages];
 }
