@@ -62,23 +62,23 @@ export const demoStores: DemoStore[] = [
     features: [
       'Shop by occasion: bridal, festive and Eid',
       'Necklaces, earrings, rings, bangles and more',
-      'Cash on delivery and PayFast checkout',
+      'Cash on delivery, PayFast-ready checkout',
       'Easy admin for products and orders',
     ],
     liveUrl: 'https://naqshbynoor.vercel.app',
     liveLabel: 'naqshbynoor.vercel.app',
-    showLive: false, // backend down (FUNCTION_INVOCATION_FAILED); turn back on once fixed
+    showLive: true,
     shots: [
       { src: '/images/phone/naqsh-home.webp', alt: 'Naqsh jewellery store homepage on a phone: Jewellery for every Mehndi and Baraat' },
       { src: '/images/phone/naqsh-occasion.webp', alt: 'Naqsh shop by occasion section on a phone showing the Bridal Edit' },
     ],
     summary: [
       'Naqsh is a demo jewellery store made for wedding season shoppers. Customers can browse by occasion (bridal, festive and Eid) or by type, such as necklaces and sets, earrings, rings, bangles, clutches and organisers.',
-      'Checkout supports cash on delivery and PayFast, and the owner manages products and orders from a simple admin.',
+      'Checkout takes cash on delivery and is ready for PayFast online payments once the owner connects a PayFast account. The owner manages products and orders from a simple admin.',
     ],
     tech: 'Built with React, Redux Toolkit, Node.js and MongoDB.',
     metaDescription:
-      'Naqsh is a demo jewellery store by SIA Technologies: shop by occasion, cash on delivery and PayFast checkout, and an easy order admin.',
+      'Naqsh is a demo jewellery store by SIA Technologies: shop by occasion, cash on delivery with a PayFast-ready checkout, and an easy order admin.',
   },
   {
     slug: 'zephyr',
@@ -94,7 +94,7 @@ export const demoStores: DemoStore[] = [
     ],
     liveUrl: 'https://zephyrperfume.vercel.app',
     liveLabel: 'zephyrperfume.vercel.app',
-    showLive: false, // backend down (FUNCTION_INVOCATION_FAILED); turn back on once fixed
+    showLive: true,
     shots: [
       { src: '/images/phone/zephyr-home.webp', alt: 'Zephyr perfume store homepage on a phone: Fragrance, Considered' },
       { src: '/images/phone/zephyr-collections.webp', alt: 'Zephyr women’s and men’s collections on a phone' },
