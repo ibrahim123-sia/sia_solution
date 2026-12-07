@@ -20,9 +20,9 @@ export function IrisTryLive() {
       </Button>
       <div>
         <p className="text-sm text-muted">Open the store, tap “Ask Iris” and try:</p>
-        <ul className="mt-2 flex flex-wrap gap-2">
+        <ul className="mt-2 space-y-1.5 border-l-2 border-hairline pl-4">
           {irisExamples.map((example) => (
-            <li key={example} className="rounded-full border border-hairline bg-surface px-3.5 py-2 text-[15px] text-charcoal">
+            <li key={example} className="text-base italic text-charcoal">
               “{example}”
             </li>
           ))}

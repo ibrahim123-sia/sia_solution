@@ -2,6 +2,10 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // Inline the (small) Tailwind CSS so first paint isn't blocked by a stylesheet request on mobile.
+    inlineCss: true,
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
   },

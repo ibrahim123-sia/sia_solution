@@ -23,6 +23,8 @@ export function pageMetadata({ title, description, path, absoluteTitle }: PageMe
       url: path,
       title: fullTitle,
       description,
+      // Default share image; segments with their own opengraph-image file override it.
+      images: ['/opengraph-image'],
     },
     twitter: {
       card: 'summary_large_image',

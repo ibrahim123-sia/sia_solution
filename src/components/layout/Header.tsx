@@ -30,7 +30,7 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {siteConfig.navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="py-2 text-[15px] text-charcoal/80 hover:text-charcoal">
+            <Link key={link.href} href={link.href} className="flex min-h-[44px] items-center text-[15px] text-charcoal/80 hover:text-charcoal">
               {link.label}
             </Link>
           ))}

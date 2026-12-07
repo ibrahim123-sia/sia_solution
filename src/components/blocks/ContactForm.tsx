@@ -53,7 +53,7 @@ export function ContactForm() {
       <div role="status" className="space-y-3 py-6 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-petrol" aria-hidden="true" />
         <h2 className="text-2xl font-semibold tracking-heading">Thanks, we got it.</h2>
-        <p className="text-base text-muted">We’ll message you on WhatsApp. {siteConfig.replyTime}</p>
+        <p className="text-base text-muted">We’ll message you on WhatsApp, usually within a few hours.</p>
         <Button variant="secondary" onClick={() => setStatus('idle')} className="mt-2">
           Send another request
         </Button>

@@ -122,7 +122,7 @@ export default function HomePage() {
         <div className="container-page">
           <div className="max-w-2xl space-y-3">
             <SectionLabel>AI sales assistant</SectionLabel>
-            <h2 className="h2">An assistant that sells for you, even at 2 am.</h2>
+            <h2 className="h2">An assistant that sells for you, even at 2&nbsp;am.</h2>
             <p className="lead">
               Every day customers ask the same things: price, size, is it available, how long is delivery. If you reply
               late, they buy somewhere else.

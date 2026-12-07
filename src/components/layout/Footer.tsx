@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="border-t border-hairline bg-surface pb-28 pt-12 lg:pb-12">
       <div className="container-page flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
         <div className="space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2 text-lg font-semibold tracking-heading">
+          <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-lg font-semibold tracking-heading">
             <span aria-hidden="true" className="h-3 w-3 rounded-[3px] bg-petrol" />
             SIA Technologies
           </Link>
