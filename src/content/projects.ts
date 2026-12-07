@@ -85,10 +85,10 @@ export const demoStores: DemoStore[] = [
     name: 'Zephyr',
     kind: 'Perfume store',
     oneLiner:
-      'A perfume store with collections for men, women, unisex and gift sets, made to feel premium on a phone.',
+      'A perfume store with collections for men, women, unisex and gift sets, and clear fragrance notes on every product.',
     features: [
       'Collections for men, women, unisex and gifts',
-      'New arrivals and best sellers on the homepage',
+      'Top, heart and base notes and bottle sizes on each product',
       'Cash on delivery checkout',
       'Simple admin to update stock',
     ],
@@ -100,12 +100,12 @@ export const demoStores: DemoStore[] = [
       { src: '/images/phone/zephyr-collections.webp', alt: 'Zephyr women’s and men’s collections on a phone' },
     ],
     summary: [
-      'Zephyr is a demo perfume store with a calm, premium look that suits a fragrance brand.',
+      'Zephyr is a demo perfume store. Buying perfume online is hard because you can’t smell it, so each product shows its top, heart and base notes and bottle sizes clearly.',
       'Customers shop by collection (men, women, unisex and gift sets), see new arrivals and best sellers on the homepage, and pay by cash on delivery. The owner updates stock from a simple admin.',
     ],
     tech: 'Built with React, Redux Toolkit, Node.js and MongoDB.',
     metaDescription:
-      'Zephyr is a demo perfume store by SIA Technologies: collections for men, women, unisex and gift sets, with cash on delivery checkout.',
+      'Zephyr is a demo perfume store by SIA Technologies: collections for men, women, unisex and gift sets, fragrance notes on every product, and cash on delivery checkout.',
   },
   {
     slug: 'hoor',
