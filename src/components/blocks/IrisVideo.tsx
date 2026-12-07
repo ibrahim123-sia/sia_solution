@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 const VIDEO_SRC = '/iris/iris-demo-15s.mp4';
-const POSTER_SRC = '/iris/iris-demo-poster.jpg';
+const POSTER_SRC = '/iris/iris-demo-poster.webp';
 
 type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 

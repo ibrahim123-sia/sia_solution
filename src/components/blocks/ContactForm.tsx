@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
 import { siteConfig } from '@/content/site';
 import { Button } from '@/components/ui/Button';
 
@@ -51,7 +50,10 @@ export function ContactForm() {
   if (status === 'sent') {
     return (
       <div role="status" className="space-y-3 py-6 text-center">
-        <CheckCircle2 className="mx-auto h-10 w-10 text-petrol" aria-hidden="true" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mx-auto h-10 w-10 text-petrol" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
         <h2 className="text-2xl font-semibold tracking-heading">Thanks, we got it.</h2>
         <p className="text-base text-muted">We’ll message you on WhatsApp, usually within a few hours.</p>
         <Button variant="secondary" onClick={() => setStatus('idle')} className="mt-2">

@@ -13,6 +13,8 @@ export interface DemoStore {
   features: string[];
   liveUrl: string;
   liveLabel: string;
+  /** Show "View live" links. Turn off while a demo store's backend is down. */
+  showLive: boolean;
   shots: PhoneShot[];
   summary: string[];
   tech: string;
@@ -35,6 +37,7 @@ export const demoStores: DemoStore[] = [
     ],
     liveUrl: 'https://nowherecloth.vercel.app',
     liveLabel: 'nowherecloth.vercel.app',
+    showLive: true,
     shots: [
       { src: '/images/phone/nowhere-iris.webp', alt: 'Nowhere store on a phone: Iris showing black shirts in size medium after a customer asks for one' },
       { src: '/images/phone/nowhere-home.webp', alt: 'Nowhere store homepage on a phone with an Ask Iris button' },
@@ -64,6 +67,7 @@ export const demoStores: DemoStore[] = [
     ],
     liveUrl: 'https://naqshbynoor.vercel.app',
     liveLabel: 'naqshbynoor.vercel.app',
+    showLive: false, // backend down (FUNCTION_INVOCATION_FAILED); turn back on once fixed
     shots: [
       { src: '/images/phone/naqsh-home.webp', alt: 'Naqsh jewellery store homepage on a phone: Jewellery for every Mehndi and Baraat' },
       { src: '/images/phone/naqsh-occasion.webp', alt: 'Naqsh shop by occasion section on a phone showing the Bridal Edit' },
@@ -81,26 +85,27 @@ export const demoStores: DemoStore[] = [
     name: 'Zephyr',
     kind: 'Perfume store',
     oneLiner:
-      'A perfume store with collections for men, women, unisex and gift sets, and clear fragrance notes on every product.',
+      'A perfume store with collections for men, women, unisex and gift sets, made to feel premium on a phone.',
     features: [
       'Collections for men, women, unisex and gifts',
-      'Fragrance notes and bottle sizes on each product',
-      'Cash on delivery and JazzCash checkout',
+      'New arrivals and best sellers on the homepage',
+      'Cash on delivery checkout',
       'Simple admin to update stock',
     ],
     liveUrl: 'https://zephyrperfume.vercel.app',
     liveLabel: 'zephyrperfume.vercel.app',
+    showLive: false, // backend down (FUNCTION_INVOCATION_FAILED); turn back on once fixed
     shots: [
       { src: '/images/phone/zephyr-home.webp', alt: 'Zephyr perfume store homepage on a phone: Fragrance, Considered' },
       { src: '/images/phone/zephyr-collections.webp', alt: 'Zephyr women’s and men’s collections on a phone' },
     ],
     summary: [
-      'Zephyr is a demo perfume store. Buying perfume online is hard because you can’t smell it, so each product shows its fragrance notes and bottle sizes clearly.',
-      'Customers shop by collection (men, women, unisex and gift sets) and pay by cash on delivery or JazzCash. The owner updates stock from a simple admin.',
+      'Zephyr is a demo perfume store with a calm, premium look that suits a fragrance brand.',
+      'Customers shop by collection (men, women, unisex and gift sets), see new arrivals and best sellers on the homepage, and pay by cash on delivery. The owner updates stock from a simple admin.',
     ],
     tech: 'Built with React, Redux Toolkit, Node.js and MongoDB.',
     metaDescription:
-      'Zephyr is a demo perfume store by SIA Technologies: collections, fragrance notes on every product, and cash on delivery or JazzCash checkout.',
+      'Zephyr is a demo perfume store by SIA Technologies: collections for men, women, unisex and gift sets, with cash on delivery checkout.',
   },
   {
     slug: 'hoor',
@@ -116,6 +121,7 @@ export const demoStores: DemoStore[] = [
     ],
     liveUrl: 'https://hoorfatima.vercel.app',
     liveLabel: 'hoorfatima.vercel.app',
+    showLive: true,
     shots: [
       { src: '/images/phone/hoor-home.webp', alt: 'Hoor store homepage on a phone: Handmade Baby Dresses' },
       { src: '/images/phone/hoor-products.webp', alt: 'Hoor new arrivals on a phone with prices' },

@@ -219,7 +219,7 @@ export default function HomePage() {
             <SectionLabel>Our work</SectionLabel>
             <h2 className="h2">Demo stores we built.</h2>
             <p className="lead">
-              We build working demo stores so you can see exactly what you’ll get. Open them on your phone and try them.
+              We build working demo stores so you can see exactly what you’ll get, on a real phone screen.
             </p>
           </div>
           <div className="mt-10 grid gap-6 lg:grid-cols-2">

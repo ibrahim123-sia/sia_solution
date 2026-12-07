@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { ArrowRight, Check, ExternalLink } from 'lucide-react';
 import type { DemoStore } from '@/content/projects';
 import { PhoneFrame } from '@/components/blocks/PhoneFrame';
@@ -45,24 +44,26 @@ export function WorkCard({ store, headingLevel = 'h3' }: { store: DemoStore; hea
         </ul>
 
         <div className="mt-auto flex flex-wrap gap-3 pt-2">
+          {store.showLive && (
+            <a
+              href={store.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-btn border border-hairline px-4 text-[15px] font-semibold hover:border-charcoal/30"
+            >
+              {store.hasIris ? 'Try it live' : 'View live'}
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only">: {store.name} (opens in a new tab)</span>
+            </a>
+          )}
           <a
-            href={store.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-btn border border-hairline px-4 text-[15px] font-semibold hover:border-charcoal/30"
-          >
-            {store.hasIris ? 'Try it live' : 'View live'}
-            <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            <span className="sr-only">: {store.name} (opens in a new tab)</span>
-          </a>
-          <Link
             href={`/work/${store.slug}`}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-btn px-2 text-[15px] font-semibold text-petrol hover:text-petrol-dark"
           >
             Case study
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
             <span className="sr-only">: {store.name}</span>
-          </Link>
+          </a>
         </div>
       </div>
     </article>

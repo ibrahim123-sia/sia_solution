@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { Instagram, MessageCircle, Mail } from 'lucide-react';
 import { siteConfig } from '@/content/site';
 
@@ -10,10 +9,10 @@ export function Footer() {
     <footer className="border-t border-hairline bg-surface pb-28 pt-12 lg:pb-12">
       <div className="container-page flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
         <div className="space-y-2">
-          <Link href="/" className="inline-flex min-h-[44px] items-center gap-2 text-lg font-semibold tracking-heading">
+          <a href="/" className="inline-flex min-h-[44px] items-center gap-2 text-lg font-semibold tracking-heading">
             <span aria-hidden="true" className="h-3 w-3 rounded-[3px] bg-petrol" />
             SIA Technologies
-          </Link>
+          </a>
           <p className="text-base text-muted">{siteConfig.location}</p>
           <p className="text-base text-muted">Founded by {siteConfig.founder}</p>
         </div>
@@ -56,19 +55,19 @@ export function Footer() {
 
         <ul className="flex flex-col gap-1 text-base">
           <li>
-            <Link href="/contact" className="inline-flex min-h-[44px] items-center text-charcoal hover:text-petrol">
+            <a href="/contact" className="inline-flex min-h-[44px] items-center text-charcoal hover:text-petrol">
               Contact
-            </Link>
+            </a>
           </li>
           <li>
-            <Link href="/privacy" className="inline-flex min-h-[44px] items-center text-charcoal hover:text-petrol">
+            <a href="/privacy" className="inline-flex min-h-[44px] items-center text-charcoal hover:text-petrol">
               Privacy policy
-            </Link>
+            </a>
           </li>
           <li>
-            <Link href="/terms" className="inline-flex min-h-[44px] items-center text-charcoal hover:text-petrol">
+            <a href="/terms" className="inline-flex min-h-[44px] items-center text-charcoal hover:text-petrol">
               Terms
-            </Link>
+            </a>
           </li>
         </ul>
       </div>

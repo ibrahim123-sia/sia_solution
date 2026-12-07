@@ -27,7 +27,7 @@ export const faqs: FaqItem[] = [
     id: 'how-long',
     question: 'How long does it take?',
     answer:
-      'A landing page usually takes 3 to 5 days, a business website 5 to 10 days, and an online store 10 to 18 days. We tell you the time for your project before we start.',
+      'Usually: a landing page 2–4 days, a business website 4–7 days, an online store with cash on delivery 7–14 days, a store with online payments 10–18 days, an AI assistant 5–10 days, and a mobile app 3–6 weeks. We confirm the time for your project before we start.',
   },
   {
     id: 'outside-pakistan',
@@ -39,7 +39,7 @@ export const faqs: FaqItem[] = [
     id: 'how-to-pay',
     question: 'How do I pay?',
     answer:
-      'After your website is live, we send you an invoice. In Pakistan you can pay by bank transfer. Outside Pakistan you can pay by Wise or bank transfer. Domain and hosting are billed at cost.',
+      'After your website is live, we send you an invoice. In Pakistan: bank transfer. Outside Pakistan: Payoneer or bank transfer. Domain and hosting are billed at cost.',
   },
   {
     id: 'ai-assistant',

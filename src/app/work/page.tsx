@@ -19,8 +19,7 @@ export default function WorkPage() {
         <SectionLabel>Our work</SectionLabel>
         <h1 className="text-[34px] font-semibold leading-tight tracking-heading sm:text-5xl">Demo stores we built.</h1>
         <p className="lead">
-          These are working demo stores we made to show what we build. Open them on your phone, add something to the
-          bag, and try the AI assistant on Nowhere.
+          These are demo stores we made to show what we build. Try the AI assistant live on Nowhere.
         </p>
       </div>
 

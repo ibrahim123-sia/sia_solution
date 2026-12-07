@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { cn } from '@/lib/cn';
 
 export interface ButtonProps {
@@ -30,6 +29,8 @@ const variants = {
   'outline-light': 'border border-white/50 text-white hover:bg-white/10',
 };
 
+// Links are plain <a> tags: the site is a handful of static pages, so skipping next/link
+// keeps router and prefetch JavaScript off the main thread on slow phones.
 export function Button({
   children,
   variant = 'primary',
@@ -44,19 +45,16 @@ export function Button({
 }: ButtonProps) {
   const classes = cn(base, sizes[size], variants[variant], className);
 
-  if (href && external) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} aria-label={ariaLabel}>
-        {children}
-      </a>
-    );
-  }
-
   if (href) {
     return (
-      <Link href={href} className={classes} aria-label={ariaLabel} onClick={onClick}>
+      <a
+        href={href}
+        className={classes}
+        aria-label={ariaLabel}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      >
         {children}
-      </Link>
+      </a>
     );
   }
 

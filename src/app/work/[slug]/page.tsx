@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ArrowLeft, ArrowRight, Check, ExternalLink } from 'lucide-react';
@@ -55,16 +54,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
       />
 
       <article className="container-page pb-20 pt-28 sm:pt-32">
-        <Link href="/work" className="inline-flex min-h-[44px] items-center gap-2 text-[15px] text-muted hover:text-charcoal">
+        <a href="/work" className="inline-flex min-h-[44px] items-center gap-2 text-[15px] text-muted hover:text-charcoal">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           All demo stores
-        </Link>
+        </a>
 
         <header className="mt-4 max-w-3xl space-y-4">
           <SectionLabel>Demo store · {store.kind}</SectionLabel>
           <h1 className="text-[34px] font-semibold leading-tight tracking-heading sm:text-5xl">{store.name}</h1>
           <p className="lead">{store.oneLiner}</p>
-          {!store.hasIris && (
+          {!store.hasIris && store.showLive && (
             <a
               href={store.liveUrl}
               target="_blank"
@@ -136,13 +135,13 @@ export default async function CaseStudyPage({ params }: PageProps) {
         </div>
 
         <nav aria-label="More demo stores" className="mt-10 flex justify-end">
-          <Link
+          <a
             href={`/work/${next.slug}`}
             className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-petrol hover:text-petrol-dark"
           >
             Next: {next.name}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          </a>
         </nav>
       </article>
     </>
