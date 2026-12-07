@@ -1,172 +1,81 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowRight } from 'lucide-react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
 import { siteConfig } from '@/content/site';
-import { Button } from '@/components/ui/Button';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { MockupButton } from '@/components/blocks/MockupButton';
 
 export function Header() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const pathname = usePathname();
-  const prefersReducedMotion = useReducedMotion();
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
     };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-  }, [mobileMenuOpen]);
+  }, [open]);
 
   return (
-    <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-paper/95 backdrop-blur-md border-b border-hairline py-3.5 shadow-sm'
-            : 'bg-transparent py-5'
-        }`}
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-charcoal font-medium tracking-heading text-lg sm:text-xl group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol focus-visible:ring-offset-2"
-          >
-            <span className="w-3 h-3 rounded-sm bg-petrol group-hover:bg-petrol-hover transition-colors" />
-            <span>SIA <span className="font-medium text-muted">Technologies</span></span>
-          </Link>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-hairline bg-paper/95 backdrop-blur">
+      <div className="container-page flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="flex min-h-[44px] items-center gap-2 text-lg font-semibold tracking-heading" onClick={() => setOpen(false)}>
+          <span aria-hidden="true" className="h-3 w-3 rounded-[3px] bg-petrol" />
+          SIA Technologies
+        </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8" aria-label="Main Navigation">
-            {siteConfig.navLinks.map((link) => {
-              const isActive =
-                link.href === '/'
-                  ? pathname === '/'
-                  : pathname.startsWith(link.href) && link.href !== '/#process';
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+          {siteConfig.navLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="py-2 text-[15px] text-charcoal/80 hover:text-charcoal">
+              {link.label}
+            </Link>
+          ))}
+        </nav>
 
-              return (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className={`text-sm font-medium transition-colors duration-150 relative py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol focus-visible:ring-offset-2 ${
-                    isActive
-                      ? 'text-petrol font-medium'
-                      : 'text-charcoal/80 hover:text-charcoal'
-                  }`}
-                >
-                  {link.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-petrol rounded-full" />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-4">
-            <ThemeToggle />
-            <Button href="/contact" size="md" variant="primary">
-              Start a project
-            </Button>
-          </div>
-
-          {/* Mobile Controls */}
-          <div className="md:hidden flex items-center gap-2">
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-charcoal rounded-card border border-hairline bg-surface hover:bg-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol focus-visible:ring-offset-2"
-              aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
+        <div className="hidden lg:block">
+          <MockupButton size="md" />
         </div>
-      </header>
 
-      {/* Mobile Full-Screen Overlay Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-40 bg-paper pt-24 pb-8 px-6 flex flex-col justify-between md:hidden overflow-y-auto"
-          >
-            <div className="space-y-6">
-              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
-                Navigation
-              </span>
+        <button
+          type="button"
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-btn text-charcoal lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+        </button>
+      </div>
 
-              <nav className="flex flex-col space-y-4">
-                {siteConfig.navLinks.map((link, idx) => (
-                  <motion.div
-                    key={link.label}
-                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05 + 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="text-2xl font-medium tracking-heading text-charcoal hover:text-petrol flex items-center justify-between py-2 border-b border-hairline/60"
-                    >
-                      <span>{link.label}</span>
-                      <ArrowRight className="w-5 h-5 text-muted" />
-                    </Link>
-                  </motion.div>
-                ))}
-              </nav>
-            </div>
-
-            {/* Mobile Menu Footer CTA */}
-            <div className="pt-8 border-t border-hairline space-y-4">
-              <Button
-                href="/contact"
-                size="lg"
-                variant="primary"
-                className="w-full justify-center"
-                onClick={() => setMobileMenuOpen(false)}
+      {open && (
+        <div id="mobile-menu" className="h-[calc(100dvh-64px)] overflow-y-auto border-t border-hairline bg-paper lg:hidden">
+          <nav aria-label="Mobile" className="container-page flex flex-col py-4">
+            {siteConfig.navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="flex min-h-[52px] items-center border-b border-hairline text-lg text-charcoal"
               >
-                Start a project
-              </Button>
-              <div className="text-center">
-                <a
-                  href={`mailto:${siteConfig.email}`}
-                  className="text-sm font-medium text-muted hover:text-charcoal"
-                >
-                  {siteConfig.email}
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/contact"
+              onClick={() => setOpen(false)}
+              className="flex min-h-[52px] items-center border-b border-hairline text-lg text-charcoal"
+            >
+              Contact
+            </Link>
+            <MockupButton size="lg" className="mt-6 w-full" />
+          </nav>
+        </div>
+      )}
+    </header>
   );
 }

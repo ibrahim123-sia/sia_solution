@@ -4,53 +4,53 @@ export interface FaqItem {
   answer: string;
 }
 
-export const homeFaqs: FaqItem[] = [
+export const faqs: FaqItem[] = [
   {
-    id: 'why-build-first',
-    question: 'Why do you build the website first without an advance?',
+    id: 'pay-after-live',
+    question: 'Do I really pay only after it’s live?',
     answer:
-      'Most web development agencies demand 50% deposits upfront, lock clients into long contracts, and deliver bloated templates months later. We believe the client should not carry the development risk. Because we build custom, high-speed sites quickly without bureaucratic layers, we build your complete functional website first. You test it live and verify everything works before paying a single dollar or rupee.',
+      'Yes. There is no advance payment. We make a free mockup, build the website, and you test it on your phone. You pay only when it is live on your domain and you are happy with it.',
   },
   {
-    id: 'what-if-dont-like',
-    question: 'What happens if I don’t like the finished website?',
+    id: 'dont-like-it',
+    question: 'What if I don’t like it?',
     answer:
-      'We iterate on the design and functionality until you are genuinely delighted. In the rare case that we cannot reach a solution that meets your standards, you owe us nothing. You are never obligated to pay for work you cannot use.',
+      'Tell us what to change and we will fix it. If you still don’t like it, you don’t pay. You owe us nothing.',
   },
   {
-    id: 'code-and-domain-ownership',
-    question: 'Who owns the code and domain name?',
+    id: 'ownership',
+    question: 'Do I own the website?',
     answer:
-      'You have 100% ownership of everything. Once the project goes live and payment is completed, we hand over full Git repository access, deployment credentials, and any custom code. We do not lock your data into proprietary systems.',
+      'Yes. Once you pay, the website, the code and the domain are yours. The domain and hosting accounts are in your name, so you are never locked in with us.',
   },
   {
-    id: 'turnaround-time',
-    question: 'How long does a typical project take from start to finish?',
+    id: 'how-long',
+    question: 'How long does it take?',
     answer:
-      'A landing page is typically built in 3 to 5 days. A complete multi-page business website takes 5 to 10 days. A full-stack e-commerce store with custom filtering and payments takes 10 to 18 days. We ship in days, not months.',
+      'A landing page usually takes 3 to 5 days, a business website 5 to 10 days, and an online store 10 to 18 days. We tell you the time for your project before we start.',
   },
   {
-    id: 'international-clients',
+    id: 'outside-pakistan',
     question: 'Do you work with clients outside Pakistan?',
     answer:
-      'Yes. We regularly work with founders and businesses in the United States, United Kingdom, UAE, and Gulf region. All communication is conducted in English via WhatsApp, Slack, Google Meet, or email, with invoices settled seamlessly via international bank transfers or Wise.',
+      'Yes. We work with businesses in Pakistan, the Gulf, the UK and the US. Everything happens on WhatsApp, so the time zone is not a problem.',
   },
   {
-    id: 'after-launch-support',
-    question: 'What happens after the website is launched?',
+    id: 'how-to-pay',
+    question: 'How do I pay?',
     answer:
-      'Every project includes 30 days of complimentary technical support and bug fixes post-launch. After that, we offer lightweight maintenance packages or on-demand hourly updates as your brand grows.',
+      'After your website is live, we send you an invoice. In Pakistan you can pay by bank transfer. Outside Pakistan you can pay by Wise or bank transfer. Domain and hosting are billed at cost.',
   },
   {
-    id: 'hosting-and-domain',
-    question: 'Do you provide hosting and domain registration?',
+    id: 'ai-assistant',
+    question: 'How does the AI assistant work, and what does it cost to run?',
     answer:
-      'We set up and configure global edge hosting on high-speed CDN networks (such as Vercel and Cloudflare) and connect your custom domain. Hosting and domain renewals are billed strictly at direct provider cost without any agency markup.',
+      'We set it up with your products, prices, sizes and policies. It chats with customers on your website (and on WhatsApp if you want), answers their questions, and takes the order or booking for you. Setup starts from $249. There is no monthly fee to us. The assistant uses an AI service billed to your own account, and the cost depends on how many chats you get; for a small shop it is usually small. We show you how to check it.',
   },
   {
-    id: 'payment-methods',
-    question: 'How do payments work once the site is live?',
+    id: 'after-support',
+    question: 'What happens after the free support period?',
     answer:
-      'For clients in Pakistan, we accept direct bank transfers (IBFT), Raast, and PayFast. For overseas clients, we accept Wise, direct wire transfers, and credit card payments in USD or GBP. You pay only after the site is live on your domain and you have tested all features.',
+      'Your website keeps working, and it is still yours. If you need changes later, message us and we will quote each one, or we can agree a small monthly plan if you need regular updates.',
   },
 ];

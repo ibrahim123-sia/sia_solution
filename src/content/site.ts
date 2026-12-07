@@ -1,52 +1,37 @@
-export interface SiteConfig {
-  name: string;
-  legalName: string;
-  tagline: string;
-  heroPitch: string;
-  email: string;
-  phone: string;
-  whatsappNumber: string;
-  whatsappLink: string;
-  location: string;
-  github: string;
-  linkedin: string;
-  instagram: string;
-  handle: string;
-  domain: string;
-  navLinks: { label: string; href: string }[];
-  proofClients: { name: string; category: string; liveUrl: string }[];
-  trustChips: string[];
-}
+// Single source of truth for URLs, contact details and the main call to action.
+// To move to a custom domain later, change SITE_URL here (or set the SITE_URL env var).
 
-export const siteConfig: SiteConfig = {
+export const SITE_URL = (process.env.SITE_URL || 'https://siatechpk.vercel.app').replace(/\/$/, '');
+
+// Optional. Leave empty until a working inbox exists; email links only render when this is set.
+export const EMAIL: string = '';
+
+const WHATSAPP_NUMBER = '923223396443';
+export const WHATSAPP_MESSAGE =
+  "Hi SIA Technologies, I'd like a free mockup for my business. My Instagram is: ";
+
+export const siteConfig = {
   name: 'SIA Technologies',
-  legalName: 'SIA Technologies Studio',
-  tagline: 'We build your website first. You pay once it’s live.',
-  heroPitch:
-    'Founder-led web and AI studio in Karachi. We design and build complete custom websites, online stores, and intelligent systems for growing businesses worldwide.',
-  email: 'hello@siatechnologies.net',
+  url: SITE_URL,
+  email: EMAIL,
   phone: '+92 322 3396443',
-  whatsappNumber: '+923223396443',
-  whatsappLink: 'https://wa.me/923223396443?text=Hi%20SIA%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20website%20project.',
-  location: 'Karachi, Pakistan — working worldwide',
-  github: 'https://github.com/ibrahim123-sia',
-  linkedin: 'https://www.linkedin.com/in/syed-ibrahim-ali-sia/',
-  instagram: 'https://instagram.com/siatechpk',
-  handle: '@siatechpk',
-  domain: 'siatechnologies.net',
+  whatsappLink: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`,
+  instagramHandle: '@siatechpk',
+  instagramUrl: 'https://instagram.com/siatechpk',
+  instagramDm: 'https://ig.me/m/siatechpk',
+  location: 'Karachi, working worldwide',
+  founder: 'Syed Ibrahim Ali',
+  replyTime: 'We usually reply within a few hours on WhatsApp.',
+  irisDemoUrl: 'https://nowherecloth.vercel.app',
   navLinks: [
-    { label: 'Work', href: '/work' },
-    { label: 'Services', href: '/services' },
-    { label: 'Labs', href: '/labs' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'Work', href: '/#work' },
+    { label: 'AI assistant', href: '/#ai-assistant' },
+    { label: 'How it works', href: '/#how-it-works' },
+    { label: 'Pricing', href: '/#pricing' },
+    { label: 'FAQ', href: '/#faq' },
   ],
-  proofClients: [
-    { name: 'Hoors', category: 'Fashion Landing Page', liveUrl: 'https://hoorfatima.vercel.app/' },
-    { name: 'Nowhere', category: 'Apparel Platform', liveUrl: 'https://nowherecloth.vercel.app/' },
-    { name: 'Naqsh', category: 'Jewelry Store', liveUrl: 'https://naqshbynoor.vercel.app/' },
-    { name: 'Zephyr', category: 'Fragrance Store', liveUrl: 'https://zephyrperfume.vercel.app/' },
-  ],
-  trustChips: ['No advance', '4 live client projects', 'Built in days, not months'],
-};
+} as const;
+
+export function absoluteUrl(path = '/') {
+  return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+}

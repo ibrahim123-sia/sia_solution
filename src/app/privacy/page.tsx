@@ -1,107 +1,107 @@
 import React from 'react';
-import type { Metadata } from 'next';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { SectionLabel } from '@/components/ui/SectionLabel';
+import { siteConfig } from '@/content/site';
+import { pageMetadata } from '@/lib/metadata';
+import { LegalPage } from '@/components/blocks/LegalPage';
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy · SIA Technologies',
-  description: 'Privacy policy and data protection terms for SIA Technologies.',
-};
+export const metadata = pageMetadata({
+  title: 'Privacy Policy',
+  description: 'How SIA Technologies collects, uses and keeps the details you send us through this website, WhatsApp and Instagram.',
+  path: '/privacy',
+});
+
+const link = 'font-semibold text-petrol underline';
 
 export default function PrivacyPage() {
   return (
-    <>
-      <Header />
-
-      <main className="min-h-screen pt-32 pb-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-        <div className="space-y-4 mb-10">
-          <SectionLabel>LEGAL & DATA PRIVACY</SectionLabel>
-          <h1 className="text-3xl sm:text-4xl font-medium tracking-heading text-charcoal">
-            Privacy Policy
-          </h1>
-          <p className="text-xs text-muted">
-            Last updated: September 2026
-          </p>
-        </div>
-
-        <div className="bg-surface rounded-card border border-hairline p-8 sm:p-10 space-y-8 text-sm sm:text-base text-muted leading-relaxed">
-          <section className="space-y-3">
-            <h2 className="text-lg font-medium text-charcoal">
-              1. Information We Collect
-            </h2>
+    <LegalPage
+      title="Privacy policy"
+      updated="December 2026"
+      sections={[
+        {
+          heading: 'Who we are',
+          body: (
             <p>
-              When you submit an inquiry through our contact form or contact us via WhatsApp or email, we collect your name, email address, business name, and project description. We use this information solely to evaluate your technical requirements and respond to your inquiry.
+              This website belongs to SIA Technologies, a small web studio in Karachi, Pakistan, founded by{' '}
+              {siteConfig.founder}. In this policy, “we” means SIA Technologies.
             </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg font-medium text-charcoal">
-              2. How We Use Your Data
-            </h2>
+          ),
+        },
+        {
+          heading: 'What we collect',
+          body: (
+            <>
+              <p>
+                When you use our contact form, we collect your name, your Instagram handle or website, what you need, and
+                your WhatsApp number.
+              </p>
+              <p>
+                When you message us on WhatsApp or Instagram, we see whatever you send us there, such as your name,
+                number, profile and messages.
+              </p>
+            </>
+          ),
+        },
+        {
+          heading: 'How we use it',
+          body: (
             <p>
-              Your contact details and business requirements are never sold, rented, or shared with third-party marketing companies. We use your details strictly for project communication, proposal preparation, and invoice settlement.
+              We use your details only to reply to you, make your free mockup, and work on your project. We do not sell
+              or share your details with anyone for marketing.
             </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg font-medium text-charcoal">
-              3. AI & Proprietary Knowledge Protection
-            </h2>
+          ),
+        },
+        {
+          heading: 'Where it is stored',
+          body: (
             <p>
-              For AI Assistant and RAG projects, any proprietary business documentation, customer FAQs, or internal databases shared with SIA Technologies remain your exclusive property. We utilize secure, enterprise API endpoints with zero-data-retention agreements, ensuring your private data is never used to train public models.
+              Contact form messages are sent to our email inbox (Google Gmail). Messages on WhatsApp and Instagram stay in
+              those apps (Meta). The website is hosted on Vercel, which keeps basic server logs for security.
             </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg font-medium text-charcoal">
-              4. Code Ownership & Intellectual Property
-            </h2>
+          ),
+        },
+        {
+          heading: 'Cookies and analytics',
+          body: (
             <p>
-              Upon full settlement of project invoices, complete ownership of all custom codebase repositories, graphics, and database configurations is transferred directly to the client.
+              This website does not use advertising or tracking cookies, and does not run analytics or ad pixels. The
+              demo stores we link to are separate websites.
             </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg font-medium text-charcoal">
-              5. Cookies & Analytics
-            </h2>
+          ),
+        },
+        {
+          heading: 'How long we keep it',
+          body: (
             <p>
-              This website does not use advertising or tracking cookies. We do not run analytics
-              or ad-pixel scripts on siatechnologies.net itself. Where a client project we build
-              (such as a landing page) includes analytics or ad-tracking pixels, that is disclosed
-              and configured separately as part of that project, not through this site.
+              We keep your details while we are talking about or working on your project, and for a reasonable time
+              after that for our records. You can ask us to delete them at any time.
             </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg font-medium text-charcoal">
-              6. Data Retention
-            </h2>
+          ),
+        },
+        {
+          heading: 'Your choices',
+          body: (
             <p>
-              We keep inquiry details for as long as needed to respond to your request and, if we
-              proceed with a project together, for the duration of that engagement plus a
-              reasonable record-keeping period afterward. You can request deletion of your inquiry
-              data at any time by contacting us directly.
+              You can ask to see, correct or delete the details we hold about you. Message us on{' '}
+              <a href={siteConfig.whatsappLink} target="_blank" rel="noopener noreferrer" className={link}>
+                WhatsApp ({siteConfig.phone})
+              </a>{' '}
+              or on{' '}
+              <a href={siteConfig.instagramUrl} target="_blank" rel="noopener noreferrer" className={link}>
+                Instagram ({siteConfig.instagramHandle})
+              </a>
+              {siteConfig.email ? (
+                <>
+                  , or email{' '}
+                  <a href={`mailto:${siteConfig.email}`} className={link}>
+                    {siteConfig.email}
+                  </a>
+                </>
+              ) : null}
+              .
             </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg font-medium text-charcoal">
-              7. Contacting Us
-            </h2>
-            <p>
-              If you have any questions regarding this Privacy Policy or want to request deletion
-              of your data, you may contact us at{' '}
-              <a href="mailto:hello@siatechnologies.net" className="text-petrol font-medium hover:underline">
-                hello@siatechnologies.net
-              </a>.
-            </p>
-          </section>
-        </div>
-      </main>
-
-      <Footer />
-    </>
+          ),
+        },
+      ]}
+    />
   );
 }

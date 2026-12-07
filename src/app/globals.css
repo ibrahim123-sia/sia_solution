@@ -3,77 +3,59 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --bg: #0B0B0B;
-    --surface: #141414;
-    --surface-2: #1C1C1C;
-    --border: #262626;
-    --text: #F7F6F3;
-    --text-muted: #8A8178;
-    --accent: #16636A;
-    --accent-bright: #3BAEB8;
-    --accent-tint: rgba(59, 174, 184, 0.12);
-    --live: #2FA968;
-    --shadow: rgba(0, 0, 0, 0.4);
-  }
-
-  [data-theme='light'] {
-    --bg: #F7F6F3;
-    --surface: #FFFFFF;
-    --surface-2: #EFEDE8;
-    --border: #E5E3DD;
-    --text: #241F1B;
-    --text-muted: #7C736A;
-    --accent: #16636A;
-    --accent-bright: #0F4A50;
-    --accent-tint: #E9F1F1;
-    --live: #1E7A4B;
-    --shadow: rgba(36, 31, 27, 0.08);
-  }
-
   html {
-    background-color: var(--bg);
-    color: var(--text);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    text-rendering: optimizeLegibility;
+    background-color: #F7F6F3;
+    color: #241F1B;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    /* Keeps anchored sections clear of the fixed header */
+    scroll-padding-top: 80px;
   }
 
   body {
-    background-color: var(--bg);
-    color: var(--text);
+    background-color: #F7F6F3;
+    color: #241F1B;
     font-size: 16px;
     line-height: 1.6;
-    min-height: 100vh;
     overflow-x: hidden;
-    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-jost), var(--font-inter), system-ui, sans-serif;
+  :focus-visible {
+    outline: 3px solid #16636A;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
-  /* Accessible visible focus rings: 2px accent-bright, 2px offset */
-  a:focus-visible,
-  button:focus-visible,
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent-bright);
-  }
-
-  /* Respect prefers-reduced-motion */
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
     *,
     ::before,
     ::after {
       animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
     }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .h2 {
+    @apply text-[28px] font-semibold leading-tight tracking-heading text-charcoal sm:text-4xl;
+  }
+
+  .lead {
+    @apply text-base leading-relaxed text-muted sm:text-lg;
   }
 }

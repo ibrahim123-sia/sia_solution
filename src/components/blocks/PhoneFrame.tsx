@@ -1,35 +1,23 @@
-'use client';
-
 import React from 'react';
 import Image from 'next/image';
 
 export interface PhoneFrameProps {
-  imageSrc?: string;
-  imageAlt?: string;
+  src: string;
+  alt: string;
+  priority?: boolean;
+  sizes?: string;
   className?: string;
 }
 
-export function PhoneFrame({
-  imageSrc = '/images/projects/naqsh-product.jpeg',
-  imageAlt = 'Mobile store view',
-  className = '',
-}: PhoneFrameProps) {
+// Screenshots are captured at 390x844 (2x), so the screen keeps that aspect ratio
+// and nothing is cropped or shifted while loading.
+export function PhoneFrame({ src, alt, priority = false, sizes = '(max-width: 640px) 60vw, 280px', className = '' }: PhoneFrameProps) {
   return (
     <div
-      className={`relative mx-auto w-[280px] sm:w-[320px] rounded-[36px] border-[6px] border-neutral-900 bg-neutral-900 shadow-2xl overflow-hidden ${className}`}
+      className={`relative w-full rounded-[28px] border-[6px] border-charcoal bg-charcoal shadow-[0_20px_40px_-20px_rgba(36,31,27,0.45)] ${className}`}
     >
-      {/* Notch / Dynamic Island */}
-      <div className="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-4 bg-neutral-900 rounded-full z-20" />
-
-      {/* Screen view */}
-      <div className="relative h-[480px] sm:h-[560px] bg-paper overflow-hidden group">
-        <Image
-          src={imageSrc}
-          alt={imageAlt}
-          fill
-          sizes="320px"
-          className="object-cover object-top"
-        />
+      <div className="relative aspect-[390/844] w-full overflow-hidden rounded-[22px] bg-paper">
+        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
       </div>
     </div>
   );

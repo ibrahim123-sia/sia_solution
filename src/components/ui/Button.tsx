@@ -1,21 +1,34 @@
-'use client';
-
 import React from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/cn';
 
 export interface ButtonProps {
   children: React.ReactNode;
-  variant?: 'primary' | 'secondary' | 'outline-white' | 'ghost';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: 'primary' | 'secondary' | 'light' | 'outline-light';
+  size?: 'md' | 'lg';
   href?: string;
   external?: boolean;
   onClick?: () => void;
   className?: string;
-  type?: 'button' | 'submit' | 'reset';
+  type?: 'button' | 'submit';
   disabled?: boolean;
   ariaLabel?: string;
 }
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-btn font-semibold transition-colors duration-150 select-none disabled:cursor-not-allowed disabled:opacity-60';
+
+const sizes = {
+  md: 'min-h-[44px] px-5 text-[15px]',
+  lg: 'min-h-[52px] px-6 text-base',
+};
+
+const variants = {
+  primary: 'bg-petrol text-white hover:bg-petrol-dark',
+  secondary: 'border border-hairline bg-surface text-charcoal hover:border-charcoal/30',
+  light: 'bg-white text-petrol-dark hover:bg-white/90',
+  'outline-light': 'border border-white/50 text-white hover:bg-white/10',
+};
 
 export function Button({
   children,
@@ -24,62 +37,31 @@ export function Button({
   href,
   external = false,
   onClick,
-  className = '',
+  className,
   type = 'button',
   disabled = false,
   ariaLabel,
 }: ButtonProps) {
-  const baseStyles =
-    'inline-flex items-center justify-center font-medium tracking-tight rounded-btn transition-all duration-200 select-none cursor-pointer focus-visible:ring-2 focus-visible:ring-petrol focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-60 disabled:cursor-not-allowed';
+  const classes = cn(base, sizes[size], variants[variant], className);
 
-  const sizeStyles = {
-    sm: 'text-xs uppercase tracking-label px-3 py-2 min-h-[40px]',
-    md: 'text-sm px-5 py-2.5 min-h-[44px]',
-    lg: 'text-base px-7 py-3.5 min-h-[48px]',
-  };
-
-  const variantStyles = {
-    primary:
-      'bg-petrol text-white hover:bg-petrol-hover active:translate-y-[1px] shadow-sm',
-    secondary:
-      'bg-surface text-charcoal border border-hairline hover:border-muted/40 hover:bg-paper active:translate-y-[1px]',
-    'outline-white':
-      'bg-transparent text-white border border-white/40 hover:bg-white hover:text-petrol active:translate-y-[1px]',
-    ghost:
-      'bg-transparent text-charcoal hover:bg-black/5 active:translate-y-[1px]',
-  };
-
-  const combinedStyles = cn(baseStyles, sizeStyles[size], variantStyles[variant], className);
+  if (href && external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes} aria-label={ariaLabel}>
+        {children}
+      </a>
+    );
+  }
 
   if (href) {
-    if (external) {
-      return (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={combinedStyles}
-          aria-label={ariaLabel}
-        >
-          {children}
-        </a>
-      );
-    }
     return (
-      <Link href={href} className={combinedStyles} aria-label={ariaLabel}>
+      <Link href={href} className={classes} aria-label={ariaLabel} onClick={onClick}>
         {children}
       </Link>
     );
   }
 
   return (
-    <button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className={combinedStyles}
-      aria-label={ariaLabel}
-    >
+    <button type={type} onClick={onClick} disabled={disabled} className={classes} aria-label={ariaLabel}>
       {children}
     </button>
   );

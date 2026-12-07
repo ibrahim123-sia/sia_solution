@@ -1,99 +1,67 @@
 import type { Metadata, Viewport } from 'next';
-import { Jost, Inter } from 'next/font/google';
+import { Inter } from 'next/font/google';
+import { SITE_URL, siteConfig } from '@/content/site';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { MobileCtaBar } from '@/components/layout/MobileCtaBar';
 import './globals.css';
-
-const jost = Jost({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  display: 'swap',
-  variable: '--font-jost',
-});
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: ['400', '600'],
   display: 'swap',
   variable: '--font-inter',
 });
 
-const THEME_INIT_SCRIPT = `
-(function () {
-  try {
-    var stored = localStorage.getItem('theme');
-    var theme = stored === 'light' || stored === 'dark'
-      ? stored
-      : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    document.documentElement.setAttribute('data-theme', theme);
-  } catch (e) {}
-})();
-`;
-
 export const viewport: Viewport = {
-  themeColor: '#0B0B0B',
+  themeColor: '#F7F6F3',
   width: 'device-width',
   initialScale: 1,
 };
 
+const defaultTitle = 'SIA Technologies | Websites & Online Stores, Pay When Live';
+const defaultDescription =
+  'Websites and online stores for Instagram businesses, with an AI assistant that answers customers and takes orders. Free mockup first, no advance payment.';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://siatechnologies.net'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'SIA Technologies — We build your website first. You pay once it’s live.',
-    template: '%s · SIA Technologies',
+    default: defaultTitle,
+    template: '%s | SIA Technologies',
   },
-  description:
-    'Founder-led web, mobile app and AI studio in Karachi, working worldwide. We build your complete website or store first — you only pay once it is live and working.',
-  keywords: [
-    'website developer Karachi',
-    'ecommerce website Pakistan',
-    'custom website for small business',
-    'AI chatbot developer',
-    'Shopify alternative custom store',
-    'SIA Technologies',
-    'web development studio Pakistan',
-  ],
-  authors: [{ name: 'Syed Ibrahim Ali', url: 'https://siatechnologies.net' }],
-  creator: 'Syed Ibrahim Ali',
+  description: defaultDescription,
+  applicationName: siteConfig.name,
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://siatechnologies.net',
-    siteName: 'SIA Technologies',
-    title: 'SIA Technologies — We build your website first. You pay once it’s live.',
-    description:
-      'We build your complete website first; you use it; you pay only once it’s live and you’re happy. No advance, no deposit.',
+    siteName: siteConfig.name,
+    title: defaultTitle,
+    description: defaultDescription,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SIA Technologies — We build your website first. You pay once it’s live.',
-    description:
-      'We build your complete website first; you use it; you pay only once it’s live and you’re happy. No advance, no deposit.',
-    creator: '@siatechpk',
+    title: defaultTitle,
+    description: defaultDescription,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${jost.variable} ${inter.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
-      <body className="bg-paper text-charcoal antialiased selection:bg-petrol-tint selection:text-petrol min-h-screen flex flex-col font-sans" suppressHydrationWarning>
-        {children}
+    <html lang="en" className={inter.variable}>
+      <body className="flex min-h-screen flex-col bg-paper font-sans text-charcoal">
+        <a
+          href="#main"
+          className="sr-only z-[60] rounded-btn bg-petrol px-4 py-3 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
+        <Header />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+        <MobileCtaBar />
       </body>
     </html>
   );

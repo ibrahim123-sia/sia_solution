@@ -1,392 +1,345 @@
 import React from 'react';
-import Link from 'next/link';
-import { ArrowRight, Code2, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Check, Instagram, MessageCircle } from 'lucide-react';
 import { siteConfig } from '@/content/site';
-import { clientProjects } from '@/content/projects';
-import { servicesData } from '@/content/services';
-import { rdProjects } from '@/content/rd-projects';
-import { homeFaqs } from '@/content/faq';
-
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { JsonLd } from '@/components/layout/JsonLd';
-
+import { services } from '@/content/services';
+import { demoStores } from '@/content/projects';
+import { prices, supportIncluded } from '@/content/pricing';
+import { faqs } from '@/content/faq';
+import { pageMetadata } from '@/lib/metadata';
+import { OrganizationJsonLd } from '@/components/layout/JsonLd';
 import { Button } from '@/components/ui/Button';
 import { SectionLabel } from '@/components/ui/SectionLabel';
-import { Card } from '@/components/ui/Card';
-import { TechChip } from '@/components/ui/TechChip';
-import { StatChip } from '@/components/ui/StatChip';
 import { Accordion } from '@/components/ui/Accordion';
-
-import { BrowserFrame } from '@/components/blocks/BrowserFrame';
 import { PhoneFrame } from '@/components/blocks/PhoneFrame';
-import { PetrolBlock } from '@/components/blocks/PetrolBlock';
-import { CaseStudyBlock } from '@/components/blocks/CaseStudyBlock';
-import { ProcessStepper } from '@/components/blocks/ProcessStepper';
+import { MockupButton } from '@/components/blocks/MockupButton';
+import { WorkCard } from '@/components/blocks/WorkCard';
+import { IrisVideo } from '@/components/blocks/IrisVideo';
+import { IrisTryLive } from '@/components/blocks/IrisTryLive';
+
+export const metadata = pageMetadata({
+  title: 'SIA Technologies | Websites & Online Stores, Pay When Live',
+  description:
+    'Websites and online stores for Instagram businesses, with an AI assistant that answers customers and takes orders. Free mockup first, no advance payment.',
+  path: '/',
+  absoluteTitle: true,
+});
+
+const offerSteps = [
+  { title: 'Free mockup', text: 'Send us your Instagram page. We design a mockup of your homepage for free.' },
+  { title: 'We build, you test', text: 'We build the full website and you test it on your own phone. Ask for any changes.' },
+  { title: 'You pay when it’s live', text: 'You pay only when it’s live on your domain and you’re happy with it.' },
+];
+
+const irisPoints = [
+  { title: 'Answers questions', text: 'Price, size, stock, delivery time: it answers from your own products and policies.' },
+  { title: 'Finds the right product', text: 'Customers describe what they want and it shows the right item, size and colour.' },
+  { title: 'Takes the order', text: 'It takes the order (cash on delivery) or a booking, then sends it to you.' },
+];
+
+const processSteps = [
+  { title: 'Message us', text: 'Send us your Instagram page on WhatsApp or Instagram. Tell us what you sell.' },
+  { title: 'Free mockup', text: 'We design a mockup of your homepage so you can see your website before anything else.' },
+  { title: 'We build, you test', text: 'If you like it, we build the full website. You test it on your phone and ask for changes.' },
+  { title: 'You pay, we launch', text: 'When you’re happy, you pay, we put it live on your domain, and you get 6 months of free support.' },
+];
 
 export default function HomePage() {
   return (
     <>
-      <JsonLd type="Organization" />
-      <JsonLd type="WebSite" />
+      <OrganizationJsonLd />
 
-      {/* 1. Sticky Navigation */}
-      <Header />
-
-      <main className="flex-1">
-        {/* 2. Hero Section — Shape C */}
-        <section className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <div className="text-center space-y-6 max-w-4xl mx-auto">
-            <SectionLabel>WEBSITES · MOBILE APPS · AI ASSISTANTS</SectionLabel>
-
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-heading text-charcoal leading-[1.08]">
-              We build your website first.{' '}
-              <span className="text-petrol">You pay once it&apos;s live.</span>
+      {/* 1. Hero */}
+      <section className="container-page pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+          <div className="space-y-6">
+            <SectionLabel>Websites · Online stores · AI assistants</SectionLabel>
+            <h1 className="text-[34px] font-semibold leading-[1.12] tracking-heading sm:text-5xl lg:text-[56px]">
+              We build your website <span className="text-petrol">first</span>. You pay once it’s live.
             </h1>
-
-            <p className="text-lg sm:text-xl text-muted leading-relaxed max-w-2xl mx-auto">
-              Founder-led web and AI development studio in Karachi. We build fast, custom websites and online stores for growing brands worldwide.
+            <p className="lead max-w-xl">
+              Websites and online stores for Instagram businesses, with an AI assistant that answers your customers and
+              takes orders. Made by a small studio in Karachi, for clients anywhere.
             </p>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-              <Button href="/contact" size="lg" variant="primary">
-                Start a project
-              </Button>
-              <Button href="#work" size="lg" variant="secondary">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <MockupButton size="lg" />
+              <Button href="#work" variant="secondary" size="lg">
                 See our work
               </Button>
             </div>
-
-            {/* Three inline trust chips */}
-            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-3">
-              <StatChip variant="petrol">No advance</StatChip>
-              <StatChip variant="live">4 live client projects</StatChip>
-              <StatChip variant="default">Built in days, not months</StatChip>
-            </div>
-          </div>
-
-          {/* Hero Visual Mockup: Browser frame (desktop) & Phone frame (mobile) */}
-          <div className="mt-14 md:mt-16">
-            <div className="hidden sm:block">
-              <BrowserFrame
-                imageSrc="/images/projects/nowhere-hero.jpeg"
-                imageAlt="Nowhere Apparel Live Store"
-                urlDisplay="nowherecloth.vercel.app"
-              />
-            </div>
-            <div className="sm:hidden">
-              <PhoneFrame
-                imageSrc="/images/projects/nowhere-topwear.jpeg"
-                imageAlt="Nowhere Mobile Store View"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* 3. Logo / Proof Strip — Shape C */}
-        <section className="py-10 border-y border-hairline bg-surface/60">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-              <span className="text-xs uppercase tracking-label font-medium text-muted">
-                Live Client Deployments
-              </span>
-              <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10">
-                {siteConfig.proofClients.map((client) => (
-                  <a
-                    key={client.name}
-                    href={client.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-2 text-sm font-medium text-charcoal/80 hover:text-petrol transition-colors"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-live group-hover:scale-125 transition-transform" />
-                    <span>{client.name}</span>
-                    <span className="text-xs text-muted font-normal hidden md:inline">
-                      ({client.category})
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 4. The Offer — Shape B (Solid Petrol, Full-Bleed) */}
-        <PetrolBlock id="offer">
-          <div className="text-center space-y-8 max-w-4xl mx-auto">
-            <SectionLabel light>THE BUILD-FIRST GUARANTEE</SectionLabel>
-
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-heading text-white leading-tight">
-              We build it. You use it. Then you pay.
-            </h2>
-
-            <p className="text-base sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
-              Your complete, functional website is designed and deployed to a live staging link before a single dollar changes hands. No advance, zero financial risk.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-6 text-left">
-              <div className="bg-white/10 backdrop-blur-xs rounded-card p-6 border border-white/15 space-y-2">
-                <div className="w-8 h-8 rounded-chip bg-white/20 flex items-center justify-center text-white font-mono font-medium text-sm mb-3">
-                  01
-                </div>
-                <h3 className="text-lg font-medium text-white">No advance</h3>
-                <p className="text-sm text-white/80 leading-relaxed">
-                  We don&apos;t ask for 50% deposits or setup fees. We start building immediately based on your brief.
-                </p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-xs rounded-card p-6 border border-white/15 space-y-2">
-                <div className="w-8 h-8 rounded-chip bg-white/20 flex items-center justify-center text-white font-mono font-medium text-sm mb-3">
-                  02
-                </div>
-                <h3 className="text-lg font-medium text-white">You test it live</h3>
-                <p className="text-sm text-white/80 leading-relaxed">
-                  You interact with the real site on your phone, test checkout flows, and request any design refinements.
-                </p>
-              </div>
-
-              <div className="bg-white/10 backdrop-blur-xs rounded-card p-6 border border-white/15 space-y-2">
-                <div className="w-8 h-8 rounded-chip bg-white/20 flex items-center justify-center text-white font-mono font-medium text-sm mb-3">
-                  03
-                </div>
-                <h3 className="text-lg font-medium text-white">Pay when happy</h3>
-                <p className="text-sm text-white/80 leading-relaxed">
-                  You only settle the invoice once the site is live on your domain and you are 100% satisfied.
-                </p>
-              </div>
-            </div>
-          </div>
-        </PetrolBlock>
-
-        {/* 5. Services — Shape C (3+2 Grid, Websites First, No Prices) */}
-        <section id="services" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <div className="space-y-4 text-center max-w-3xl mx-auto mb-14">
-            <SectionLabel>WHAT WE BUILD</SectionLabel>
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-charcoal">
-              Services engineered for <span className="text-petrol">growth</span>.
-            </h2>
-            <p className="text-base sm:text-lg text-muted">
-              Websites and online stores are our primary focus. We also build custom AI assistants and mobile apps for specialized workflows.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {servicesData.map((service, index) => (
-              <div
-                key={service.slug}
-                className={`bg-surface rounded-card border border-hairline p-7 flex flex-col justify-between hover:border-muted/50 hover:-translate-y-[2px] transition-all duration-200 ${
-                  index >= 3 ? 'lg:col-span-1 md:col-span-1' : ''
-                }`}
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] uppercase tracking-label font-medium text-petrol-bright">
-                      {service.label}
-                    </span>
-                    <span className="text-xs font-mono text-muted">
-                      0{index + 1}
-                    </span>
-                  </div>
-
-                  <h3 className="text-xl font-medium tracking-heading text-charcoal">
-                    {service.title}
-                  </h3>
-
-                  <p className="text-sm text-muted leading-relaxed line-clamp-2">
-                    {service.shortDescription}
-                  </p>
-
-                  {/* Deliverables Checklist (4 items) */}
-                  <div className="pt-3 border-t border-hairline/60 space-y-2">
-                    <span className="text-xs font-medium uppercase tracking-label text-charcoal/70 block">
-                      What you get:
-                    </span>
-                    <ul className="space-y-1.5 text-xs text-muted">
-                      {service.deliverables.map((item) => (
-                        <li key={item} className="flex items-center gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-petrol shrink-0" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="pt-6 mt-4 border-t border-hairline/60">
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-petrol-bright hover:text-petrol-hover transition-colors group"
-                  >
-                    <span>See how it works</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 6. Selected Work — Shape A Repeated (4 Flagship Stores) */}
-        <section id="work" className="py-20 md:py-28 bg-surface/50 border-y border-hairline">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
-              <div className="space-y-2">
-                <SectionLabel>SELECTED WORK</SectionLabel>
-                <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-charcoal">
-                  Recent client <span className="text-petrol">storefronts</span>.
-                </h2>
-                <p className="text-sm sm:text-base text-muted max-w-xl">
-                  Real businesses. Custom-built from scratch. Tested live before any payment was made.
-                </p>
-              </div>
-
-              <Button href="/work" variant="secondary" size="md" className="gap-2 text-xs">
-                <span>View all projects</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
-            </div>
-
-            {/* Alternating Case Study Blocks */}
-            <div className="space-y-10">
-              {clientProjects.map((project, idx) => (
-                <CaseStudyBlock
-                  key={project.id}
-                  project={project}
-                  imageOnLeft={idx % 2 === 0}
-                />
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-charcoal">
+              {['No advance payment', 'Free mockup first', 'You own your website'].map((fact) => (
+                <li key={fact} className="flex items-center gap-1.5">
+                  <Check className="h-4 w-4 text-petrol" aria-hidden="true" />
+                  {fact}
+                </li>
               ))}
+            </ul>
+          </div>
+
+          <div className="relative mx-auto flex w-full max-w-[420px] items-start justify-center gap-4 sm:gap-6">
+            <div className="w-1/2">
+              <PhoneFrame
+                src="/images/phone/nowhere-iris.webp"
+                alt="Nowhere demo store on a phone: the AI assistant showing black shirts in size medium"
+                priority
+                sizes="(max-width: 640px) 45vw, 200px"
+              />
+            </div>
+            <div className="mt-10 w-1/2">
+              <PhoneFrame
+                src="/images/phone/naqsh-home.webp"
+                alt="Naqsh demo jewellery store homepage on a phone"
+                priority
+                sizes="(max-width: 640px) 45vw, 200px"
+              />
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 7. Labs teaser — Shape C (Visually Lighter, In-House Capability) */}
-        <section id="labs" className="py-20 md:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 max-w-3xl mb-12">
-            <div className="space-y-4">
-              <SectionLabel>CAPABILITY & RESEARCH</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-charcoal">
-                What we&apos;re building <span className="text-petrol">in-house</span>.
-              </h2>
-              <p className="text-base text-muted leading-relaxed">
-                Internal R&D in Retrieval-Augmented Generation (RAG), multi-agent orchestration, and machine learning — the evidence behind our AI services.
+      {/* 2. Build-first offer */}
+      <section id="offer" className="section border-t border-hairline bg-surface">
+        <div className="container-page">
+          <div className="max-w-2xl space-y-3">
+            <SectionLabel>The build-first offer</SectionLabel>
+            <h2 className="h2">See it, test it, then pay.</h2>
+            <p className="lead">No advance. No deposit. If you don’t like it, you don’t pay.</p>
+          </div>
+          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+            {offerSteps.map((step, i) => (
+              <li key={step.title} className="rounded-card border border-hairline bg-paper p-6">
+                <span className="text-sm font-semibold text-petrol">Step {i + 1}</span>
+                <h3 className="mt-2 text-xl font-semibold tracking-heading">{step.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-muted">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 3. AI sales assistant */}
+      <section id="ai-assistant" className="section">
+        <div className="container-page">
+          <div className="max-w-2xl space-y-3">
+            <SectionLabel>AI sales assistant</SectionLabel>
+            <h2 className="h2">An assistant that sells for you, even at 2 am.</h2>
+            <p className="lead">
+              Every day customers ask the same things: price, size, is it available, how long is delivery. If you reply
+              late, they buy somewhere else.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-start">
+            <div className="space-y-3">
+              <IrisVideo />
+              <p className="text-sm text-muted">
+                Real recording of Iris on our Nowhere demo store. Shortened, no sound.
+              </p>
+            </div>
+
+            <div className="space-y-8">
+              <ul className="space-y-5">
+                {irisPoints.map((point) => (
+                  <li key={point.title} className="flex gap-3">
+                    <Check className="mt-1 h-5 w-5 shrink-0 text-petrol" aria-hidden="true" />
+                    <div>
+                      <h3 className="text-lg font-semibold">{point.title}</h3>
+                      <p className="text-base leading-relaxed text-muted">{point.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-base leading-relaxed">
+                It works on your website, and on WhatsApp if you want. It fits your business: orders for stores,
+                bookings for salons and clinics, enquiries for real estate and services.
+              </p>
+              <IrisTryLive />
+              <p className="rounded-card border border-hairline bg-surface p-4 text-base leading-relaxed">
+                <strong className="font-semibold">From $249 setup.</strong> No monthly fee to us; you only pay the small
+                AI running cost on your own account.
               </p>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {rdProjects.slice(0, 3).map((item) => (
-              <Card key={item.id} hoverable className="flex flex-col justify-between p-6">
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[11px] uppercase tracking-label font-medium text-muted">
-                      {item.category}
-                    </span>
-                    <Code2 className="w-4 h-4 text-petrol" />
-                  </div>
-
-                  <h3 className="text-lg font-medium tracking-heading text-charcoal">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-xs text-muted leading-relaxed">
-                    {item.oneLiner}
+      {/* 4. Services */}
+      <section id="services" className="section border-t border-hairline bg-surface">
+        <div className="container-page">
+          <div className="max-w-2xl space-y-3">
+            <SectionLabel>What we build</SectionLabel>
+            <h2 className="h2">Pick what your business needs.</h2>
+          </div>
+          <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {services.map((service) => (
+              <li key={service.id} className="flex flex-col rounded-card border border-hairline bg-paper p-6">
+                <h3 className="text-xl font-semibold tracking-heading">{service.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-muted">{service.problem}</p>
+                <ul className="mt-4 space-y-2 text-[15px]">
+                  {service.bullets.map((bullet) => (
+                    <li key={bullet} className="flex gap-2">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-petrol" aria-hidden="true" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
+                  <p className="text-base">
+                    <span className="text-muted">Starting from </span>
+                    <span className="font-semibold">{service.from}</span>
                   </p>
-
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {item.technologies.slice(0, 4).map((tech) => (
-                      <TechChip key={tech}>{tech}</TechChip>
-                    ))}
-                  </div>
+                  {service.href ? (
+                    <a href={service.href} className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-petrol hover:text-petrol-dark">
+                      See how it works
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <a
+                      href={siteConfig.whatsappLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-petrol hover:text-petrol-dark"
+                    >
+                      Get a free mockup
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <span className="sr-only"> for a {service.title.toLowerCase()} on WhatsApp</span>
+                    </a>
+                  )}
                 </div>
-              </Card>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 5. Work */}
+      <section id="work" className="section">
+        <div className="container-page">
+          <div className="max-w-2xl space-y-3">
+            <SectionLabel>Our work</SectionLabel>
+            <h2 className="h2">Demo stores we built.</h2>
+            <p className="lead">
+              We build working demo stores so you can see exactly what you’ll get. Open them on your phone and try them.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            {demoStores.map((store) => (
+              <WorkCard key={store.slug} store={store} />
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="pt-10 text-center">
-            <Button href="/labs" variant="secondary" size="md" className="gap-2 text-xs">
-              <span>See all in Labs</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Button>
+      {/* 6. How it works */}
+      <section id="how-it-works" className="section border-t border-hairline bg-surface">
+        <div className="container-page">
+          <div className="max-w-2xl space-y-3">
+            <SectionLabel>How it works</SectionLabel>
+            <h2 className="h2">Four simple steps.</h2>
           </div>
-        </section>
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {processSteps.map((step, i) => (
+              <li key={step.title} className="rounded-card border border-hairline bg-paper p-6">
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-surface text-base font-semibold"
+                >
+                  {i + 1}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold">{step.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-muted">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-        {/* 8. Process — Shape C (Animated Drawing Stepper) */}
-        <section id="process" className="py-20 md:py-28 bg-surface/50 border-y border-hairline">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-            <div className="text-center space-y-4 max-w-3xl mx-auto">
-              <SectionLabel>HOW WE WORK</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-charcoal">
-                From brief to launch in <span className="text-petrol">four steps</span>.
-              </h2>
-              <p className="text-base text-muted">
-                A streamlined engineering process with zero deposit requirements and direct founder communication.
+      {/* 7. Pricing */}
+      <section id="pricing" className="section">
+        <div className="container-page">
+          <div className="max-w-2xl space-y-3">
+            <SectionLabel>Pricing</SectionLabel>
+            <h2 className="h2">Clear starting prices, in USD.</h2>
+            <p className="lead">You still pay nothing until your website is live.</p>
+          </div>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-start">
+            <div className="overflow-hidden rounded-card border border-hairline bg-surface">
+              <table className="w-full text-left">
+                <caption className="sr-only">Starting prices in US dollars</caption>
+                <thead className="border-b border-hairline bg-paper text-sm text-muted">
+                  <tr>
+                    <th scope="col" className="px-5 py-3 font-semibold">What you need</th>
+                    <th scope="col" className="px-5 py-3 text-right font-semibold">Starting from</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-hairline">
+                  {prices.map((row) => (
+                    <tr key={row.item}>
+                      <th scope="row" className="px-5 py-4 align-top text-base font-normal">
+                        {row.item}
+                        {row.note && <span className="mt-0.5 block text-sm text-muted">{row.note}</span>}
+                      </th>
+                      <td className="whitespace-nowrap px-5 py-4 text-right align-top text-base font-semibold">{row.from}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="border-t border-hairline bg-paper px-5 py-4 text-[15px] leading-relaxed text-muted">
+                Every price is confirmed after we understand what you need. Domain and hosting are billed at cost.
               </p>
             </div>
 
-            <ProcessStepper />
-          </div>
-        </section>
-
-        {/* 9. FAQ — Shape C (8 Core Questions Accordion) */}
-        <section id="faq" className="py-20 md:py-28 bg-surface/50 border-y border-hairline">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <div className="text-center space-y-4">
-              <SectionLabel>COMMON QUESTIONS</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-charcoal">
-                Frequently asked <span className="text-petrol">questions</span>.
-              </h2>
-              <p className="text-base text-muted">
-                Everything you need to know about our build-first model, code ownership, and payment terms.
-              </p>
+            <div className="rounded-card border border-hairline bg-surface p-6">
+              <h3 className="text-lg font-semibold">{supportIncluded.title}</h3>
+              <ul className="mt-4 space-y-2 text-base">
+                {supportIncluded.included.map((item) => (
+                  <li key={item} className="flex gap-2">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-petrol" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-[15px] text-muted">{supportIncluded.notIncluded}</p>
             </div>
-
-            <Accordion items={homeFaqs} />
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 11. Final CTA — Shape B (Solid Petrol, Full-Bleed) */}
-        <PetrolBlock id="cta">
-          <div className="text-center space-y-8 max-w-3xl mx-auto">
-            <SectionLabel light>START YOUR PROJECT</SectionLabel>
+      {/* 8. FAQ */}
+      <section id="faq" className="section border-t border-hairline bg-surface">
+        <div className="container-page max-w-3xl">
+          <div className="space-y-3">
+            <SectionLabel>FAQ</SectionLabel>
+            <h2 className="h2">Questions people ask us.</h2>
+          </div>
+          <div className="mt-8">
+            <Accordion items={faqs} />
+          </div>
+        </div>
+      </section>
 
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-heading text-white leading-tight">
-              Tell us about your brand. We&apos;ll build it before you pay.
+      {/* 9. Final CTA */}
+      <section className="section">
+        <div className="container-page">
+          <div className="rounded-card bg-charcoal px-6 py-12 text-center text-white sm:px-12 sm:py-16">
+            <h2 className="mx-auto max-w-2xl text-[28px] font-semibold leading-tight tracking-heading sm:text-4xl">
+              Send us your Instagram page. We’ll make a free mockup of your website.
             </h2>
-
-            <p className="text-base sm:text-lg text-white/85 leading-relaxed">
-              No advance invoice. No lengthy sales calls. Send us your requirements, and we will begin building your live site.
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-              <Button
-                href="/contact"
-                size="lg"
-                variant="outline-white"
-                className="bg-white text-petrol hover:bg-white/90 font-medium"
-              >
-                Start a project
+            <p className="mx-auto mt-4 max-w-xl text-base text-white/80 sm:text-lg">{siteConfig.replyTime}</p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              <Button href={siteConfig.whatsappLink} external size="lg" variant="light">
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                Message us on WhatsApp
               </Button>
-              <Button
-                href={siteConfig.whatsappLink}
-                external
-                size="lg"
-                variant="outline-white"
-              >
-                Chat on WhatsApp
+              <Button href={siteConfig.instagramDm} external size="lg" variant="outline-light">
+                <Instagram className="h-5 w-5" aria-hidden="true" />
+                Send an Instagram DM
               </Button>
-            </div>
-
-            <div className="flex items-center justify-center gap-2 text-xs text-white/80 pt-4">
-              <ShieldCheck className="w-4 h-4 text-live" />
-              <span>Zero advance deposit required · 100% code ownership on handover</span>
             </div>
           </div>
-        </PetrolBlock>
-      </main>
-
-      {/* 12. Structured Footer */}
-      <Footer />
+        </div>
+      </section>
     </>
   );
 }

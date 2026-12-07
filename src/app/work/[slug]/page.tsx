@@ -1,397 +1,150 @@
 import React from 'react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
-import {
-  ExternalLink,
-  ArrowRight,
-  ArrowLeft,
-  Quote,
-  CheckCircle2,
-  Layers,
-  ChevronRight,
-} from 'lucide-react';
-import { clientProjects } from '@/content/projects';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
+import { ArrowLeft, ArrowRight, Check, ExternalLink } from 'lucide-react';
+import { SITE_URL } from '@/content/site';
+import { demoStores, getDemoStore } from '@/content/projects';
+import { pageMetadata } from '@/lib/metadata';
 import { JsonLd } from '@/components/layout/JsonLd';
 import { SectionLabel } from '@/components/ui/SectionLabel';
-import { TechChip } from '@/components/ui/TechChip';
-import { Button } from '@/components/ui/Button';
-import { PetrolBlock } from '@/components/blocks/PetrolBlock';
+import { PhoneFrame } from '@/components/blocks/PhoneFrame';
+import { MockupButton } from '@/components/blocks/MockupButton';
+import { IrisVideo } from '@/components/blocks/IrisVideo';
+import { IrisTryLive } from '@/components/blocks/IrisTryLive';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return clientProjects.map((project) => ({
-    slug: project.slug,
-  }));
+export function generateStaticParams() {
+  return demoStores.map((store) => ({ slug: store.slug }));
 }
+
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = clientProjects.find((p) => p.slug === slug);
-
-  if (!project) {
-    return {
-      title: 'Case Study Not Found',
-    };
-  }
-
-  return {
-    title: `${project.title} · Case Study`,
-    description: project.oneLiner,
-    openGraph: {
-      title: `${project.title} · SIA Technologies Case Study`,
-      description: project.oneLiner,
-      images: [{ url: project.coverImage, width: 1200, height: 630, alt: project.title }],
-    },
-  };
+  const store = getDemoStore(slug);
+  if (!store) return {};
+  return pageMetadata({
+    title: store.hasIris ? `${store.name}: Demo Store with an AI Sales Assistant` : `${store.name}: Demo ${store.kind}`,
+    description: store.metaDescription,
+    path: `/work/${store.slug}`,
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
-  const projectIndex = clientProjects.findIndex((p) => p.slug === slug);
-
-  if (projectIndex === -1) {
-    notFound();
-  }
-
-  const project = clientProjects[projectIndex];
-  const nextProject =
-    clientProjects[(projectIndex + 1) % clientProjects.length];
+  const index = demoStores.findIndex((s) => s.slug === slug);
+  if (index === -1) notFound();
+  const store = demoStores[index];
+  const next = demoStores[(index + 1) % demoStores.length];
 
   return (
     <>
       <JsonLd
-        type="BreadcrumbList"
         data={{
+          '@type': 'BreadcrumbList',
           itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: 'https://siatechnologies.net',
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Work',
-              item: 'https://siatechnologies.net/work',
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: project.brandName,
-              item: `https://siatechnologies.net/work/${project.slug}`,
-            },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+            { '@type': 'ListItem', position: 2, name: 'Work', item: `${SITE_URL}/work` },
+            { '@type': 'ListItem', position: 3, name: store.name, item: `${SITE_URL}/work/${store.slug}` },
           ],
         }}
       />
 
-      <Header />
+      <article className="container-page pb-20 pt-28 sm:pt-32">
+        <Link href="/work" className="inline-flex min-h-[44px] items-center gap-2 text-[15px] text-muted hover:text-charcoal">
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          All demo stores
+        </Link>
 
-      <main className="min-h-screen pt-32 pb-20">
-        {/* Breadcrumb & Title Section */}
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <nav className="flex items-center gap-2 text-xs text-muted" aria-label="Breadcrumbs">
-            <Link href="/" className="hover:text-charcoal transition-colors">
-              Home
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <Link href="/work" className="hover:text-charcoal transition-colors">
-              Work
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-charcoal font-medium">{project.brandName}</span>
-          </nav>
-
-          <div className="space-y-3">
-            <SectionLabel>{project.category} · CASE STUDY</SectionLabel>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-heading text-charcoal">
-              {project.title}
-            </h1>
-            <p className="text-lg text-muted leading-relaxed max-w-2xl">
-              {project.oneLiner}
-            </p>
-          </div>
-
-          {/* Quick Meta Row */}
-          <div className="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-medium text-muted">Client:</span>
-              <span className="text-xs font-medium text-charcoal">{project.client} ({project.clientRole})</span>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <Button
-                href={project.liveUrl}
-                external
-                variant="primary"
-                size="sm"
-                className="gap-1.5"
-              >
-                <span>View live site</span>
-                <ExternalLink className="w-3 h-3" />
-              </Button>
-              <Button
-                href={project.githubUrl}
-                external
-                variant="secondary"
-                size="sm"
-                className="gap-1.5"
-              >
-                <span>Source code</span>
-                <ExternalLink className="w-3 h-3" />
-              </Button>
-            </div>
-          </div>
-        </div>
-
-        {/* Hero Artwork with Petrol Band */}
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 my-10">
-          <div className="bg-surface rounded-card border border-hairline overflow-hidden shadow-md">
-            <div className="relative aspect-[16/9] w-full bg-paper">
-              <Image
-                src={project.coverImage}
-                alt={project.title}
-                fill
-                sizes="(max-width: 1280px) 100vw, 1200px"
-                className="object-cover object-top"
-                priority
-              />
-            </div>
-            <div className="bg-petrol text-white px-5 py-3 flex items-center justify-between text-xs uppercase tracking-label font-medium">
-              <span>{project.brandName} · {project.category.toUpperCase()}</span>
-              <span className="flex items-center gap-1.5 text-white/90">
-                <span className="w-2 h-2 rounded-full bg-live animate-pulse" />
-                Live on Vercel
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Core Case Study Body */}
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          {/* Section: The Brief & Challenge */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
-            <div className="bg-surface rounded-card border border-hairline p-7 space-y-3">
-              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
-                01 · THE BRIEF
-              </span>
-              <h2 className="text-xl font-medium tracking-heading text-charcoal">
-                Client Objective
-              </h2>
-              <p className="text-sm text-muted leading-relaxed">
-                {project.brief}
-              </p>
-            </div>
-
-            <div className="bg-surface rounded-card border border-hairline p-7 space-y-3">
-              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
-                02 · THE CHALLENGE
-              </span>
-              <h2 className="text-xl font-medium tracking-heading text-charcoal">
-                Engineering Constraints
-              </h2>
-              <p className="text-sm text-muted leading-relaxed">
-                {project.challenge}
-              </p>
-            </div>
-          </div>
-
-          {/* Section: What We Built */}
-          <div className="space-y-8">
-            <div className="border-b border-hairline pb-4">
-              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
-                03 · IMPLEMENTATION
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal mt-1">
-                What We Built
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {project.whatWeBuilt.map((feature, idx) => (
-                <div
-                  key={feature.title}
-                  className="bg-surface rounded-card border border-hairline p-6 space-y-2"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="w-5 h-5 rounded-full bg-petrol-tint text-petrol-bright font-mono text-xs font-medium flex items-center justify-center">
-                      {idx + 1}
-                    </span>
-                    <h3 className="text-base font-medium text-charcoal">
-                      {feature.title}
-                    </h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed pl-7">
-                    {feature.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            {/* Gallery Screenshots */}
-            {project.galleryImages.length > 1 && (
-              <div className="space-y-6 pt-6">
-                <h3 className="text-sm uppercase tracking-label font-medium text-muted">
-                  Interface Breakdown
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {project.galleryImages.slice(1).map((img, i) => (
-                    <div
-                      key={i}
-                      className="bg-surface rounded-card border border-hairline overflow-hidden space-y-3 p-3"
-                    >
-                      <div className="relative aspect-[4/3] bg-paper rounded-md overflow-hidden">
-                        <Image
-                          src={img.url}
-                          alt={img.caption}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 500px"
-                          className="object-cover object-top"
-                        />
-                      </div>
-                      <p className="text-xs text-muted px-1 leading-snug">
-                        {img.caption}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* Section: The Stack */}
-          <div className="space-y-6">
-            <div className="border-b border-hairline pb-4">
-              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
-                04 · ARCHITECTURE
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal mt-1">
-                Technology Stack & Rationale
-              </h2>
-            </div>
-
-            <div className="bg-surface rounded-card border border-hairline divide-y divide-hairline overflow-hidden">
-              {project.stackDetails.map((item) => (
-                <div
-                  key={item.layer}
-                  className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6"
-                >
-                  <div className="w-32 shrink-0">
-                    <span className="text-xs font-medium uppercase tracking-label text-petrol-bright">
-                      {item.layer}
-                    </span>
-                  </div>
-                  <div className="w-48 shrink-0">
-                    <span className="text-sm font-medium text-charcoal">
-                      {item.tool}
-                    </span>
-                  </div>
-                  <div className="flex-1">
-                    <span className="text-xs sm:text-sm text-muted">
-                      {item.purpose}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Section: Factual Results */}
-          <div className="space-y-6">
-            <div className="border-b border-hairline pb-4">
-              <span className="text-xs uppercase tracking-label font-medium text-petrol-bright">
-                05 · RESULTS
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-medium tracking-heading text-charcoal mt-1">
-                Factual Outcomes
-              </h2>
-            </div>
-
-            <div className="bg-surface rounded-card border border-hairline p-7 space-y-4">
-              <ul className="space-y-3">
-                {project.results.map((res, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-5 h-5 text-live shrink-0 mt-0.5" />
-                    <span className="text-sm sm:text-base text-charcoal leading-relaxed">
-                      {res}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Section: Verbatim Client Quote */}
-          {project.testimonial && (
-            <div className="bg-petrol-tint border border-petrol/20 rounded-card p-8 space-y-4">
-              <div className="flex items-start gap-3">
-                <Quote className="w-6 h-6 text-petrol shrink-0 mt-1" />
-                <div className="space-y-2">
-                  <p className="text-base sm:text-lg italic font-medium text-charcoal leading-relaxed">
-                    &ldquo;{project.testimonial.quote}&rdquo;
-                  </p>
-                  <p className="text-xs font-medium uppercase tracking-label text-petrol-bright">
-                    — {project.testimonial.author}, {project.testimonial.role}
-                  </p>
-                </div>
-              </div>
-            </div>
+        <header className="mt-4 max-w-3xl space-y-4">
+          <SectionLabel>Demo store · {store.kind}</SectionLabel>
+          <h1 className="text-[34px] font-semibold leading-tight tracking-heading sm:text-5xl">{store.name}</h1>
+          <p className="lead">{store.oneLiner}</p>
+          {!store.hasIris && (
+            <a
+              href={store.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-btn border border-hairline bg-surface px-5 font-semibold hover:border-charcoal/30"
+            >
+              View live: {store.liveLabel}
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           )}
+        </header>
 
-          {/* Next Project Navigation */}
-          <div className="pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-6">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-charcoal transition-colors"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to all projects</span>
-            </Link>
-
-            <Link
-              href={`/work/${nextProject.slug}`}
-              className="inline-flex items-center gap-2 text-sm font-medium text-petrol hover:text-petrol-hover transition-colors"
-            >
-              <span>Next project: {nextProject.brandName}</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Bottom CTA Block */}
-        <div className="mt-24">
-          <PetrolBlock>
-            <div className="text-center space-y-6 max-w-3xl mx-auto">
-              <SectionLabel light>BUILD-FIRST PROMISE</SectionLabel>
-              <h2 className="text-3xl sm:text-4xl font-medium tracking-heading text-white">
-                Want something like {project.brandName}?
-              </h2>
-              <p className="text-base text-white/85">
-                We will build your complete website before you pay anything. No advance, zero deposit.
-              </p>
-              <div className="pt-2">
-                <Button
-                  href="/contact"
-                  size="lg"
-                  variant="outline-white"
-                  className="bg-white text-petrol hover:bg-white/90 font-medium"
-                >
-                  Start a project
-                </Button>
-              </div>
+        {store.hasIris && (
+          <section aria-labelledby="iris-heading" className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+            <div className="space-y-3">
+              <IrisVideo />
+              <p className="text-sm text-muted">Real recording of Iris on this store. Shortened, no sound.</p>
             </div>
-          </PetrolBlock>
-        </div>
-      </main>
+            <div className="space-y-5">
+              <h2 id="iris-heading" className="text-2xl font-semibold tracking-heading">
+                Meet Iris, the AI sales assistant
+              </h2>
+              <p className="text-base leading-relaxed text-muted">
+                Customers type what they want. Iris finds it, checks the size and stock, and places a cash on delivery
+                order when they confirm.
+              </p>
+              <IrisTryLive />
+            </div>
+          </section>
+        )}
 
-      <Footer />
+        <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+          <section aria-labelledby="about-heading" className="space-y-4">
+            <h2 id="about-heading" className="text-2xl font-semibold tracking-heading">
+              What it does
+            </h2>
+            {store.summary.map((paragraph) => (
+              <p key={paragraph} className="text-base leading-relaxed text-muted sm:text-lg">
+                {paragraph}
+              </p>
+            ))}
+            <h2 className="pt-4 text-2xl font-semibold tracking-heading">Key features</h2>
+            <ul className="space-y-2 text-base">
+              {store.features.map((feature) => (
+                <li key={feature} className="flex gap-2">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-petrol" aria-hidden="true" />
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section aria-label={`${store.name} screenshots`} className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {store.shots.map((shot) => (
+              <PhoneFrame key={shot.src} src={shot.src} alt={shot.alt} sizes="(max-width: 640px) 45vw, 200px" />
+            ))}
+          </section>
+        </div>
+
+        <p className="mt-12 border-t border-hairline pt-6 text-[15px] text-muted">{store.tech}</p>
+
+        <div className="mt-12 rounded-card border border-hairline bg-surface p-6 text-center sm:p-10">
+          <h2 className="text-2xl font-semibold tracking-heading">Want a store like {store.name}?</h2>
+          <p className="lead mx-auto mt-2 max-w-xl">
+            We’ll make a free mockup of your homepage. You pay only when your website is live.
+          </p>
+          <MockupButton className="mt-6" />
+        </div>
+
+        <nav aria-label="More demo stores" className="mt-10 flex justify-end">
+          <Link
+            href={`/work/${next.slug}`}
+            className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-petrol hover:text-petrol-dark"
+          >
+            Next: {next.name}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </nav>
+      </article>
     </>
   );
 }

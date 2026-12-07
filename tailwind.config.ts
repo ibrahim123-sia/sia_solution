@@ -1,47 +1,31 @@
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/content/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./src/components/**/*.{ts,tsx}', './src/app/**/*.{ts,tsx}', './src/content/**/*.ts'],
   theme: {
     extend: {
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        heading: ['var(--font-jost)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
       },
       colors: {
-        paper: 'var(--bg)',
-        surface: 'var(--surface)',
-        surface2: 'var(--surface-2)',
-        charcoal: 'var(--text)',
-        muted: 'var(--text-muted)',
-        hairline: 'var(--border)',
+        paper: '#F7F6F3',
+        surface: '#FFFFFF',
+        charcoal: '#241F1B',
+        muted: '#6B635B',
+        hairline: '#E5E3DD',
         petrol: {
-          DEFAULT: 'var(--accent)',
-          hover: 'var(--accent-bright)',
-          bright: 'var(--accent-bright)',
-          tint: 'var(--accent-tint)',
+          DEFAULT: '#16636A',
+          dark: '#0F4A50',
+          tint: '#E6EFEF',
         },
-        live: 'var(--live)',
       },
       borderRadius: {
-        card: '8px',
-        btn: '8px',
-        chip: '4px',
+        card: '16px',
+        btn: '12px',
       },
       letterSpacing: {
         label: '0.14em',
-        heading: '-0.03em',
-      },
-      maxWidth: {
-        prose: '68ch',
-      },
-      transitionTimingFunction: {
-        smooth: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        heading: '-0.025em',
       },
     },
   },

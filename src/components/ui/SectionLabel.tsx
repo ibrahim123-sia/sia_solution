@@ -1,23 +1,19 @@
 import React from 'react';
 
-export interface SectionLabelProps {
-  children: React.ReactNode;
-  className?: string;
-  light?: boolean;
-}
-
 export function SectionLabel({
   children,
-  className = '',
   light = false,
-}: SectionLabelProps) {
+  className = '',
+}: {
+  children: React.ReactNode;
+  light?: boolean;
+  className?: string;
+}) {
   return (
-    <span
-      className={`inline-block text-xs uppercase tracking-label font-medium ${
-        light ? 'text-white/80' : 'text-petrol-bright'
-      } ${className}`}
+    <p
+      className={`text-xs font-semibold uppercase tracking-label ${light ? 'text-white/85' : 'text-petrol'} ${className}`}
     >
       {children}
-    </span>
+    </p>
   );
 }
